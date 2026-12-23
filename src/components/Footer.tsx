@@ -1,7 +1,16 @@
+
 "use client";
+
+import { useEffect, useState } from "react";
 import { MothLogo } from "./MothLogo";
 
 export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
+  const [year, setYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="relative overflow-hidden border-t border-[#DDD8CA]/10 bg-[#10110F] pt-24 pb-12">
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
@@ -62,7 +71,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
           </div>
 
           <p className="text-[11px] text-[#939583]/70">
-            © {new Date().getFullYear()} black moth. — México
+            © {year ?? 2026} black moth. — México
           </p>
         </div>
       </div>

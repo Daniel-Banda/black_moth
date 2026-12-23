@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { Space_Grotesk, Pinyon_Script, IBM_Plex_Mono } from "next/font/google";
+import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
+  weight: ["400", "500", "600", "700"],
+});
+
+const pinyonScript = Pinyon_Script({
+  subsets: ["latin"],
+  variable: "--font-pinyon",
+  weight: ["400"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  weight: ["400", "500"],
+});
+
+export const metadata: Metadata = {
+  title: "black moth. | Independent Creative House",
+  description: "Different by instinct. Audiovisual production, creative direction & FPV cinema.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="es" className="scroll-smooth">
+      <body
+        className={`${spaceGrotesk.variable} ${pinyonScript.variable} ${ibmPlexMono.variable} bg-[#10110F] text-[#DDD8CA] font-sans antialiased selection:bg-[#873C22] selection:text-[#DDD8CA]`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}

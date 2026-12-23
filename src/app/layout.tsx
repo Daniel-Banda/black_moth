@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Pinyon_Script, IBM_Plex_Mono } from "next/font/google";
+import {
+  Space_Grotesk,
+  Pinyon_Script,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -16,13 +20,14 @@ const pinyonScript = Pinyon_Script({
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-ibm-plex",
   weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   title: "black moth. | Independent Creative House",
-  description: "Different by instinct. Audiovisual production, creative direction & FPV cinema.",
+  description:
+    "Different by instinct. Audiovisual production, creative direction & FPV cinema.",
 };
 
 export default function RootLayout({

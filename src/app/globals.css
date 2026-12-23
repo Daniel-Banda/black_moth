@@ -1,5 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
+/* Kiona — Original Hero */
+@font-face {
+  font-family: 'Kiona';
+  src: url('https://fonts.cdnfonts.com/s/19794/KIONA-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Original Hero typography */
+:root {
+  --hero-font-inter: 'Inter', sans-serif;
+  --hero-font-metropolis: 'Metropolis', sans-serif;
+  --hero-font-kiona: 'Kiona', sans-serif;
+}
+
+/* BLACKMOTH Design System */
 @theme inline {
   --color-obsidian: #10110F;
   --color-bone: #DDD8CA;
@@ -10,16 +27,34 @@
 
   --font-sans: var(--font-space), ui-sans-serif, system-ui;
   --font-script: var(--font-pinyon), cursive;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
-  --font-kiona: var(--font-kiona), ui-sans-serif, system-ui;
+  --font-mono: var(--font-ibm-plex), ui-monospace, monospace;
+  --font-inter: var(--hero-font-inter);
+  --font-metropolis: var(--hero-font-metropolis);
+  --font-kiona: var(--hero-font-kiona);
 }
 
+/* Global styles */
 body {
   background-color: #10110F;
   color: #DDD8CA;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Hero typography */
+.font-metropolis {
+  font-family: var(--hero-font-metropolis);
+}
+
+.font-kiona {
+  font-family: var(--hero-font-kiona);
+}
+
+.font-inter {
+  font-family: var(--hero-font-inter);
+}
+
+/* Film grain */
 .film-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
 }

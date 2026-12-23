@@ -71,7 +71,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
           </div>
 
           <p className="text-[11px] text-[#939583]/70">
-            © {year ?? 2026} black moth. — México
+            © {year ?? 2027} black moth. — México
           </p>
         </div>
       </div>

@@ -1,92 +1,80 @@
-'use client';
+"use client";
 
-import { useEffect, useRef } from 'react';
-import { startBlackMothPreloader } from './animation';
+import { useEffect, useRef } from "react";
+import { startBlackMothPreloader } from "./animation";
 
+/**
+ * El preloader se reproduce en cada carga completa (incluidos F5 / Ctrl+R).
+ * La prop oncePerSession se acepta por compatibilidad con layouts anteriores,
+ * pero ya no bloquea la reproducción. Es preferible quitarla del layout.
+ */
 type Props = {
-  /** Mostrar una sola vez por pestaña/sesión. Valor recomendado: true. */
   oncePerSession?: boolean;
-  /** Se llama cuando termina la disolución o se omite por accesibilidad. */
   onComplete?: () => void;
 };
 
-/**
- * Logo SVG embebido como JSX: React lo renderiza desde el servidor sin esperar a JS.
- * El módulo animation.ts anima las piezas vectoriales tras la hidratación.
- */
-export default function BlackMothPreloader({
-  oncePerSession = true,
-  onComplete,
-}: Props) {
+export default function BlackMothPreloader({ onComplete }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const callbackRef = useRef(onComplete);
+  const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
-    callbackRef.current = onComplete;
+    onCompleteRef.current = onComplete;
   }, [onComplete]);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
-    // El HTML puede llegar antes que la hidratación de Next.js.
-    // Si el CSS ya liberó la pantalla por seguridad, no reiniciamos la intro.
-    if (window.getComputedStyle(root).visibility === 'hidden') {
-      root.style.display = 'none';
+    // CSS desbloquea la página si Next no llega a hidratarla.
+    // Evita reiniciar después de que ese respaldo se haya ejecutado.
+    if (window.getComputedStyle(root).visibility === "hidden") {
+      root.style.display = "none";
+      onCompleteRef.current?.();
       return;
     }
 
     let completed = false;
-    let stopAnimation: () => void = () => {};
+    let disposed = false;
+    let stopAnimation = () => {};
+    let timeoutId: number | undefined;
 
     const done = () => {
-      if (completed) return;
+      if (completed || disposed) return;
       completed = true;
-      window.clearTimeout(watchdog);
-      callbackRef.current?.();
+      window.clearTimeout(timeoutId);
+      onCompleteRef.current?.();
     };
 
-    // Failsafe: aunque falle una animación o se detenga requestAnimationFrame,
-    // ningún visitante se puede quedar atrapado detrás de la capa negra.
     const unlock = () => {
-      if (completed) return;
+      if (completed || disposed) return;
       stopAnimation();
-      root.style.opacity = '0';
-      root.style.visibility = 'hidden';
-      root.style.pointerEvents = 'none';
-      root.setAttribute('aria-hidden', 'true');
-      document.documentElement.classList.add('bm-intro-done');
-      if (oncePerSession) {
-        try {
-          sessionStorage.setItem('black-moth-metamorphosis-v2-played', '1');
-        } catch { /* almacenamiento no disponible */ }
-      }
-      window.dispatchEvent(new CustomEvent('blackmoth:ready'));
+      root.style.opacity = "0";
+      root.style.visibility = "hidden";
+      root.style.pointerEvents = "none";
+      root.setAttribute("aria-hidden", "true");
+      document.documentElement.classList.add("bm-intro-done");
+      window.dispatchEvent(new CustomEvent("blackmoth:ready"));
       done();
     };
 
-    root.classList.add('bm-js-ready');
-    const watchdog = window.setTimeout(() => {
-      console.warn('[Black Moth] Intro interrumpida; liberando la página.');
-      unlock();
-    }, 7000);
+    root.classList.add("bm-js-ready");
+    // Respaldo por si la pestaña se suspende o la animación no arranca.
+    timeoutId = window.setTimeout(unlock, 4800);
 
     try {
-      stopAnimation = startBlackMothPreloader(root, {
-        oncePerSession,
-        onComplete: done,
-      });
+      stopAnimation = startBlackMothPreloader(root, { onComplete: done });
     } catch (error) {
-      console.error('[Black Moth] Error al iniciar el preloader:', error);
+      console.error("[Black Moth] Preloader:", error);
       unlock();
     }
 
     return () => {
-      window.clearTimeout(watchdog);
+      disposed = true;
+      window.clearTimeout(timeoutId);
       stopAnimation();
-      root.classList.remove('bm-js-ready');
+      root.classList.remove("bm-js-ready");
     };
-  }, [oncePerSession]);
+  }, []);
 
   return (
     <div

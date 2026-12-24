@@ -1,0 +1,44 @@
+
+{
+  "Metadata": {
+    "title": "black moth. | Independent Creative House",
+    "description": "Different by instinct. Audiovisual production, creative direction & FPV cinema."
+  },
+  "Navbar": {
+    "home": "Home",
+    "work": "Work",
+    "videos": "Videos",
+    "photography": "Photography",
+    "contact": "Contact"
+  },
+  "Footer": {
+    "section": "03 / Contact",
+    "headline": "Different by",
+    "headlineAccent": "instinct.",
+    "cta": "Let's create",
+    "sitemap": "Sitemap",
+    "home": "Home",
+    "videos": "Videos",
+    "photography": "Photography",
+    "contact": "Contact",
+    "socials": "Socials",
+    "location": "Colima, Mexico",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "cookies": "Cookie Preferences",
+    "tagline": "A VISUAL LANGUAGE FOR SPACES & BRANDS"
+  },
+  "Cookies": {
+    "label": "Cookie preferences",
+    "description": "We use optional analytics cookies to understand how our website is used.",
+    "privacy": "Privacy policy",
+    "reject": "Reject",
+    "accept": "Accept"
+  },
+  "Language": {
+    "label": "Select language",
+    "english": "English",
+    "spanish": "Spanish"
+  }
+}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "../../components/Navbar";
 
+
 export const metadata: Metadata = {
   title: "Privacy Policy | BLACKMOTH",
   description:

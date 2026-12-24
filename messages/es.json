@@ -207,10 +207,18 @@
     "description": "Gracias por contactarnos. Hemos recibido tu mensaje y nos pondremos en contacto contigo pronto.",
     "another": "Enviar otra solicitud"
   },
+  
   "errors": {
-    "verificationRequired": "Completa la verificación de seguridad.",
-    "processing": "No pudimos procesar tu solicitud. Inténtalo de nuevo.",
-    "submission": "No pudimos enviar tu solicitud. Inténtalo de nuevo."
+  "verificationRequired": "Completa la verificación de seguridad.",
+  "processing": "No pudimos procesar tu solicitud. Inténtalo de nuevo.",
+  "submission": "No pudimos enviar tu solicitud. Inténtalo de nuevo o contáctanos directamente por correo electrónico.",
+  "requestTooLarge": "Tu solicitud es demasiado extensa. Reduce la longitud de tu mensaje.",
+  "invalidRequest": "Solicitud no válida. Inténtalo de nuevo.",
+  "invalidData": "Revisa tu información e inténtalo de nuevo.",
+  "rateLimited": "Demasiadas solicitudes. Espera unos minutos antes de intentarlo nuevamente.",
+  "serviceUnavailable": "Nuestro formulario no está disponible temporalmente. Contáctanos directamente por correo electrónico.",
+  "verificationFailed": "La verificación de seguridad ha fallado. Inténtalo de nuevo.",
+  "verificationUnavailable": "La verificación de seguridad no está disponible temporalmente. Inténtalo de nuevo."
   }
 }
 

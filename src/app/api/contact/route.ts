@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { google } from "googleapis";
 import { Resend } from "resend";
@@ -217,6 +216,7 @@ export async function POST(request: Request) {
     if (raw.length > 30000) {
       return NextResponse.json(
         {
+          code: "requestTooLarge",
           message: "Request is too large.",
         },
         {
@@ -230,6 +230,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json(
       {
+        code: "invalidRequest",
         message: "Invalid request.",
       },
       {
@@ -244,6 +245,7 @@ export async function POST(request: Request) {
   if (!validation.success) {
     return NextResponse.json(
       {
+        code: "invalidData",
         message:
           "Please check your information and try again.",
       },
@@ -305,6 +307,7 @@ export async function POST(request: Request) {
 
       return NextResponse.json(
         {
+          code: "rateLimited",
           message:
             "Too many requests. Please wait a few minutes before trying again.",
         },
@@ -347,6 +350,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       {
+        code: "serviceUnavailable",
         message:
           "Our contact form is temporarily unavailable. Please try again or contact us directly by email.",
       },
@@ -368,6 +372,7 @@ export async function POST(request: Request) {
     if (!isHuman) {
       return NextResponse.json(
         {
+          code: "verificationFailed",
           message:
             "Security verification failed. Please try again.",
         },
@@ -387,6 +392,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       {
+        code: "verificationUnavailable",
         message:
           "Security verification is temporarily unavailable. Please try again.",
       },
@@ -605,6 +611,7 @@ Source: BLACKMOTH Website
 
     return NextResponse.json(
       {
+        code: "submission",
         message:
           "We couldn't send your inquiry. Please try again or contact us directly by email.",
       },

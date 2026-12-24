@@ -208,10 +208,18 @@
     "another": "Send another inquiry"
   },
   "errors": {
-    "verificationRequired": "Please complete the security verification.",
-    "processing": "Unable to process your inquiry. Please try again.",
-    "submission": "Unable to send your inquiry. Please try again."
-  }
+  "verificationRequired": "Please complete the security verification.",
+  "processing": "Unable to process your inquiry. Please try again.",
+  "submission": "Unable to send your inquiry. Please try again or contact us directly by email.",
+  "requestTooLarge": "Your inquiry is too large. Please shorten your message.",
+  "invalidRequest": "Invalid request. Please try again.",
+  "invalidData": "Please check your information and try again.",
+  "rateLimited": "Too many requests. Please wait a few minutes before trying again.",
+  "serviceUnavailable": "Our contact form is temporarily unavailable. Please contact us directly by email.",
+  "verificationFailed": "Security verification failed. Please try again.",
+  "verificationUnavailable": "Security verification is temporarily unavailable. Please try again."
+}
+
 }
 
 

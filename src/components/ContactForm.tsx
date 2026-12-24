@@ -20,6 +20,12 @@ import {
   type TurnstileInstance,
 } from "@marsidev/react-turnstile";
 
+const apiErrorCodes = [
+  "requestTooLarge", "invalidRequest", "invalidData",
+  "rateLimited", "serviceUnavailable", "verificationFailed",
+  "verificationUnavailable", "submission", "processing",
+] as const;
+
 const initialData = {
   name: "",
   email: "",
@@ -119,7 +125,7 @@ export function ContactForm() {
 
       if (!response.ok || result?.success !== true) {
         throw new Error(
-          "submission"
+          typeof result?.code === "string" ? result.code : "submission"
         );
       }
 
@@ -131,8 +137,8 @@ export function ContactForm() {
       setStatus("error");
 
       setMessage(
-        error instanceof Error && error.message === "processing"
-          ? "processing"
+        error instanceof Error && apiErrorCodes.some((code) => code === error.message)
+          ? error.message
           : "submission"
       );
 

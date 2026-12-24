@@ -2,8 +2,8 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 
-import { Navbar } from "../../components/Navbar";
-import { ContactForm } from "../../components/ContactForm";
+import { Navbar } from "@/components/Navbar";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact — BLACKMOTH",

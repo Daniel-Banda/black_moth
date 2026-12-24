@@ -6,15 +6,7 @@ import { SelectedWork } from "@/components/SelectedWork";
 import { PhotographyPortfolio } from "@/components/PhotographyPortfolio";
 import { Footer } from "@/components/Footer";
 
-import { routing } from "@/i18n/routing";
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({
-    locale,
-  }));
-}
-
-export default function LocalizedHome() {
+export default function Home() {
   return (
     <main className="min-h-screen bg-[#10110F] text-[#DDD8CA]">
       <Navbar />

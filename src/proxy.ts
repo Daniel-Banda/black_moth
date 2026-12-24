@@ -6,7 +6,6 @@ export default createMiddleware(routing);
 
 export const config = {
   matcher: [
-    "/preview",
-    "/(en|es)/preview/:path*",
+    "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
   ],
 };

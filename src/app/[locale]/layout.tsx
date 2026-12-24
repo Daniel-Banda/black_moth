@@ -29,6 +29,17 @@ import {
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 
+/* =========================================
+   SITE CONFIGURATION
+   ========================================= */
+
+const siteUrl = "https://blackmoth.com.mx";
+const siteName = "BLACKMOTH";
+
+/* =========================================
+   FONTS
+   ========================================= */
+
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space",
@@ -56,6 +67,10 @@ const inter = Inter({
   display: "swap",
 });
 
+/* =========================================
+   TYPES
+   ========================================= */
+
 type Props = {
   children: ReactNode;
   params: Promise<{
@@ -63,11 +78,19 @@ type Props = {
   }>;
 };
 
+/* =========================================
+   STATIC LOCALES
+   ========================================= */
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({
     locale,
   }));
 }
+
+/* =========================================
+   SEO METADATA
+   ========================================= */
 
 export async function generateMetadata({
   params,
@@ -83,11 +106,72 @@ export async function generateMetadata({
     namespace: "Metadata",
   });
 
+  const title = t("title");
+  const description = t("description");
+
+  const ogLocale =
+    locale === "es" ? "es_MX" : "en_US";
+
+  const alternateOgLocale =
+    locale === "es" ? "en_US" : "es_MX";
+
   return {
-    title: t("title"),
-    description: t("description"),
+    metadataBase: new URL(siteUrl),
+
+    title,
+    description,
+
+    applicationName: siteName,
+
+    authors: [
+      {
+        name: siteName,
+        url: siteUrl,
+      },
+    ],
+
+    creator: siteName,
+    publisher: siteName,
+
+    /* OPEN GRAPH */
+
+    openGraph: {
+      type: "website",
+      siteName,
+      title,
+      description,
+      locale: ogLocale,
+      alternateLocale: [alternateOgLocale],
+    },
+
+    /* TWITTER / X */
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+
+    /* SEARCH ENGINE ROBOTS */
+
+    robots: {
+      index: true,
+      follow: true,
+
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
   };
 }
+
+/* =========================================
+   ROOT LOCALE LAYOUT
+   ========================================= */
 
 export default async function LocaleLayout({
   children,

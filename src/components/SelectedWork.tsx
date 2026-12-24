@@ -1,6 +1,7 @@
 
 "use client";
 
+import { projectData } from "@/data/portfolio";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -20,32 +21,6 @@ export interface Project {
 
 /* DATOS PERMANENTES DE LOS PROYECTOS */
 
-const projectData = [
-  {
-    id: "01",
-    key: "brandFilm",
-    year: "2026",
-    vimeoUrl: "",
-  },
-  {
-    id: "02",
-    key: "hospitality",
-    year: "2026",
-    vimeoUrl: "",
-  },
-  {
-    id: "03",
-    key: "fpvCinema",
-    year: "2026",
-    vimeoUrl: "",
-  },
-  {
-    id: "04",
-    key: "realEstate",
-    year: "2026",
-    vimeoUrl: "",
-  },
-] as const;
 
 export function SelectedWork() {
   const t = useTranslations("SelectedWork");

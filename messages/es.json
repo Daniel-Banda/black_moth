@@ -143,6 +143,12 @@
       "location": "Manzanillo"
     }
   }
+},
+"Work": {
+  "archive": "Archivo / {year}",
+  "videos": "Videos ({count})",
+  "photos": "Fotos ({count})",
+  "showingPhotos": "Mostrando {count, plural, one {# foto} other {# fotos}}"
 }
 
 }

@@ -55,5 +55,51 @@
   "origin": "DESDE MÉXICO",
   "reach": "SIN FRONTERAS",
   "selectedWork": "PROYECTOS SELECTOS"
+},
+"ClientLogos": {
+  "heading": "Marcas y colaboradores"
+},
+
+"SelectedWork": {
+  "section": "01 / Portafolio",
+  "heading": "Nuestro trabajo",
+  "hint": "Explorar proyecto",
+  "viewMore": "Ver más proyectos",
+  "closeModal": "Cerrar proyecto",
+  "comingSoon": "Próximamente",
+  "year": "Año",
+  "location": "Locación",
+  "category": "Categoría",
+  "projects": {
+    "brandFilm": {
+      "title": "Cine de marca",
+      "tag": "Dirección",
+      "client": "Proyecto destacado",
+      "location": "México",
+      "description": "Dirección creativa y narrativa audiovisual construida con luz direccional, ritmo preciso y estética low-key."
+    },
+    "hospitality": {
+      "title": "Hospitalidad",
+      "tag": "Cinematografía",
+      "client": "Hoteles y experiencias",
+      "location": "Colima / Costa",
+      "description": "Pieza atmosférica enfocada en arquitectura, texturas y experiencia sensorial para marcas de hospitalidad."
+    },
+    "fpvCinema": {
+      "title": "Cine FPV",
+      "tag": "Aéreo",
+      "client": "Plano secuencia / Dinámico",
+      "location": "México",
+      "description": "Vuelos cinematográficos en interiores y exteriores con transiciones fluidas que conectan espacios sin cortes."
+    },
+    "realEstate": {
+      "title": "Inmobiliario",
+      "tag": "Arquitectura",
+      "client": "Desarrollo inmobiliario",
+      "location": "Colima",
+      "description": "Recorridos visuales minimalistas que resaltan el diseño arquitectónico, la luz natural y el valor de la marca."
+    }
+  }
 }
+
 }

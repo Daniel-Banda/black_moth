@@ -55,7 +55,53 @@
   "origin": "FROM MEXICO",
   "reach": "ANYWHERE",
   "selectedWork": "SELECTED WORK"
+},
+"ClientLogos": {
+  "heading": "Selected Partners & Brands"
+},
+
+"SelectedWork": {
+  "section": "01 / Portfolio",
+  "heading": "Our Work",
+  "hint": "Click to explore",
+  "viewMore": "View more projects",
+  "closeModal": "Close project",
+  "comingSoon": "Coming soon",
+  "year": "Year",
+  "location": "Location",
+  "category": "Category",
+  "projects": {
+    "brandFilm": {
+      "title": "Brand Film",
+      "tag": "Direction",
+      "client": "Featured Project",
+      "location": "Mexico",
+      "description": "Creative direction and visual storytelling shaped by directional lighting, precise rhythm and a low-key aesthetic."
+    },
+    "hospitality": {
+      "title": "Hospitality",
+      "tag": "Cinematography",
+      "client": "Hotels & Experiences",
+      "location": "Colima / Coast",
+      "description": "An atmospheric film exploring architecture, textures and sensory experiences for hospitality brands."
+    },
+    "fpvCinema": {
+      "title": "FPV Cinema",
+      "tag": "Aerial",
+      "client": "One-Take / Dynamic",
+      "location": "Mexico",
+      "description": "Cinematic indoor and outdoor flights with seamless transitions that connect spaces without cuts."
+    },
+    "realEstate": {
+      "title": "Real Estate",
+      "tag": "Architecture",
+      "client": "Real Estate Development",
+      "location": "Colima",
+      "description": "Minimalist visual journeys highlighting architectural design, natural light and brand value."
+    }
+  }
 }
+
 
 }
 

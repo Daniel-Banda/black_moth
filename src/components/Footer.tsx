@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { MothLogo } from "./MothLogo";
 
 export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
@@ -12,17 +12,17 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
   }, []);
 
   return (
-    <footer className="relative overflow-hidden border-t border-[#DDD8CA]/10 bg-[#10110F] pt-24 pb-12">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+    <footer className="border-t border-[#10110F]/10 bg-[#DDD8CA] text-[#10110F] pt-24 pb-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
         {/* Parte superior: CTA grande */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-20 border-b border-[#DDD8CA]/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-16 border-b border-[#10110F]/15">
           <div>
-            <p className="font-mono text-xs tracking-widest uppercase text-[#939583] mb-4">
+            <p className="font-mono text-xs tracking-widest uppercase text-[#10110F]/60 mb-4">
               02 / Contact
             </p>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#DDD8CA] leading-tight">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#10110F] leading-tight">
               Different by{" "}
-              <span className="font-script font-normal text-5xl md:text-7xl text-[#DDD8CA]">
+              <span className="font-script font-normal text-5xl md:text-7xl text-[#10110F]">
                 instinct.
               </span>
             </h2>
@@ -30,55 +30,149 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
 
           <button
             onClick={onOpenContact}
-            className="w-fit px-8 py-4 rounded-full bg-[#873C22] text-[#DDD8CA] font-mono text-xs uppercase tracking-widest hover:bg-[#a04829] transition-colors cursor-pointer"
+            className="w-fit px-8 py-4 rounded-full bg-[#873C22] text-[#DDD8CA] font-mono text-xs uppercase tracking-widest hover:bg-[#10110F] transition-colors cursor-pointer"
           >
             Let&apos;s create
           </button>
         </div>
 
-        {/* Parte inferior: links y créditos */}
-        <div className="pt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 font-mono text-xs text-[#939583]">
-          <div className="flex items-center gap-3 text-[#DDD8CA]">
-            <MothLogo size={26} className="text-[#DDD8CA]" />
+        {/* Parte media: Enlaces organizados por columnas */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 py-14 border-b border-[#10110F]/15">
+          {/* Columna 1: Navegación */}
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
+              Sitemap
+            </p>
+            <ul className="space-y-2.5 text-sm font-medium">
+              <li>
+                <Link href="/" className="hover:text-[#873C22] transition-colors">
+                  Inicio
+                </Link>
+              </li>
+              <li>
+                <a href="#work" className="hover:text-[#873C22] transition-colors">
+                  Selected Work
+                </a>
+              </li>
+              <li>
+                <button
+                  onClick={onOpenContact}
+                  className="hover:text-[#873C22] transition-colors cursor-pointer"
+                >
+                  Contacto
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Columna 2: Redes */}
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
+              Redes
+            </p>
+            <ul className="space-y-2.5 text-sm font-medium">
+              <li>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#873C22] transition-colors"
+                >
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://vimeo.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#873C22] transition-colors"
+                >
+                  Vimeo
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#873C22] transition-colors"
+                >
+                  YouTube
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#873C22] transition-colors"
+                >
+                  LinkedIn
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Columna 3: Contacto */}
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
+              Contacto
+            </p>
+            <ul className="space-y-2.5 text-sm font-medium">
+              <li>
+                <a
+                  href="mailto:hola@blackmoth.studio"
+                  className="hover:text-[#873C22] transition-colors"
+                >
+                  hola@blackmoth.studio
+                </a>
+              </li>
+              <li className="text-[#10110F]/70 font-normal">
+                Colima, México
+              </li>
+            </ul>
+          </div>
+
+          {/* Columna 4: Legales */}
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
+              Legales
+            </p>
+            <ul className="space-y-2.5 text-sm font-medium">
+              <li>
+                <Link
+                  href="/privacidad"
+                  className="hover:text-[#873C22] transition-colors"
+                >
+                  Aviso de Privacidad
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terminos"
+                  className="hover:text-[#873C22] transition-colors"
+                >
+                  Términos y Condiciones
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Parte inferior: Marca y copyright */}
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-[#10110F]/65">
+          <div className="flex items-center gap-3 text-[#10110F]">
+            <MothLogo size={24} className="text-[#10110F]" />
             <span className="font-sans font-bold tracking-tight text-sm">
               black moth<span className="text-[#873C22]">.</span>
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 uppercase tracking-widest text-[11px]">
-            <a
-              href="mailto:hola@blackmoth.studio"
-              className="hover:text-[#DDD8CA] transition-colors"
-            >
-              hola@blackmoth.studio
-            </a>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#DDD8CA] transition-colors"
-            >
-              Instagram
-            </a>
-            <a
-              href="https://vimeo.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#DDD8CA] transition-colors"
-            >
-              Vimeo
-            </a>
-          </div>
-
-          <p className="text-[11px] text-[#939583]/70">
-            © {year ?? 2027} black moth. — México
+          <p>
+            © {year ?? 2026} black moth. — Independent Creative House
           </p>
         </div>
-      </div>
-
-      {/* Marca de agua gigante y sutil en el fondo */}
-      <div className="pointer-events-none select-none flex justify-center mt-8 opacity-[0.04]">
-        <MothLogo size={520} className="text-[#DDD8CA]" />
       </div>
     </footer>
   );

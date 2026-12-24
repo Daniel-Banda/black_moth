@@ -67,21 +67,21 @@ export function SelectedWork() {
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <section id="work" className="max-w-7xl mx-auto px-6 md:px-10 py-28">
+    <section id="work" className="w-full max-w-[1440px] mx-auto px-5 md:px-10 py-24 md:py-28">
       {/* Encabezado con animación de entrada */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.7 }}
-        className="flex items-end justify-between mb-14"
+        className="flex items-end justify-between mb-12"
       >
         <div>
           <p className="font-mono text-xs tracking-widest uppercase text-[#939583] mb-2">
             01 / Portfolio
           </p>
           <h2 className="text-3xl md:text-5xl font-bold text-[#DDD8CA]">
-            Selected Work
+            Our Work
           </h2>
         </div>
         <p className="hidden md:block font-mono text-[11px] uppercase tracking-widest text-[#939583]">
@@ -89,8 +89,8 @@ export function SelectedWork() {
         </p>
       </motion.div>
 
-      {/* Grid de tarjetas */}
-      <div className="grid md:grid-cols-2 gap-6">
+      {/* Grid de tarjetas horizontales */}
+      <div className="grid md:grid-cols-2 gap-5 md:gap-6">
         {projects.map((item, index) => (
           <motion.article
             key={item.id}
@@ -99,7 +99,7 @@ export function SelectedWork() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, delay: index * 0.08 }}
             onClick={() => setSelected(item)}
-            className="group relative h-[380px] rounded-3xl bg-[#161714] border border-[#DDD8CA]/10 p-8 flex flex-col justify-between overflow-hidden hover:border-[#414936] transition-all duration-500 cursor-pointer"
+            className="group relative aspect-[16/9] md:aspect-[21/10] w-full rounded-3xl bg-[#161714] border border-[#DDD8CA]/10 p-6 md:p-8 flex flex-col justify-between overflow-hidden hover:border-[#414936] transition-all duration-500 cursor-pointer"
           >
             {/* Header de la tarjeta */}
             <div className="relative z-10 flex items-center justify-between font-mono text-xs text-[#939583]">
@@ -112,15 +112,15 @@ export function SelectedWork() {
             {/* Footer de la tarjeta */}
             <div className="relative z-10 flex items-end justify-between">
               <div>
-                <p className="font-mono text-[11px] text-[#939583] mb-2">
+                <p className="font-mono text-[11px] text-[#939583] mb-1.5">
                   {item.client} — {item.year}
                 </p>
-                <h3 className="text-3xl md:text-4xl font-bold text-[#DDD8CA] group-hover:translate-x-2 transition-transform duration-300">
+                <h3 className="text-2xl md:text-4xl font-bold text-[#DDD8CA] group-hover:translate-x-2 transition-transform duration-300">
                   {item.title}
                 </h3>
               </div>
 
-              <div className="w-11 h-11 rounded-full border border-[#DDD8CA]/15 flex items-center justify-center text-[#DDD8CA] group-hover:bg-[#873C22] group-hover:border-[#873C22] transition-all duration-300">
+              <div className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-[#DDD8CA]/15 flex items-center justify-center text-[#DDD8CA] group-hover:bg-[#873C22] group-hover:border-[#873C22] transition-all duration-300 shrink-0">
                 <ArrowUpRight size={18} />
               </div>
             </div>
@@ -130,6 +130,21 @@ export function SelectedWork() {
           </motion.article>
         ))}
       </div>
+
+        {/* Botón Ver más */}
+      <div className="mt-12 flex justify-center">
+        <a
+          href="/work"
+          className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-[#DDD8CA]/20 font-mono text-xs uppercase tracking-widest text-[#DDD8CA] hover:border-[#873C22] hover:bg-[#873C22] transition-all duration-300"
+        >
+          <span>Ver más proyectos</span>
+          <ArrowUpRight
+            size={15}
+            className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+          />
+        </a>
+      </div>
+
 
       {/* Modal cinematográfico */}
       <AnimatePresence>

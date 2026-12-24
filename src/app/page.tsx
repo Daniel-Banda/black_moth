@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { ClientLogos } from "@/components/ClientLogos";
 import { SelectedWork } from "@/components/SelectedWork";
+import { PhotographyPortfolio } from "@/components/PhotographyPortfolio";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -14,7 +16,9 @@ export default function Home() {
     <main className="min-h-screen bg-[#10110F] text-[#DDD8CA]">
       <Navbar onOpenContact={() => setContactOpen(true)} />
       <Hero />
+      <ClientLogos />
       <SelectedWork />
+      <PhotographyPortfolio />
       <Footer onOpenContact={() => setContactOpen(true)} />
 
       {/* Modal de contacto animado */}

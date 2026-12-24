@@ -182,7 +182,8 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
           </div>
 
           <p>
-            © {year ?? 2026} black moth. — Independent Creative House
+            © {year ?? 2026} black moth. — A VISUAL LANGUAGE
+              FOR SPACES & BRANDS
           </p>
         </div>
       </div>

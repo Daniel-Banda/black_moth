@@ -5,18 +5,12 @@
    BLACKMOTH — CUSTOM FONTS
    ========================================= */
 
-@font-face {
-  font-family: 'Kiona';
-  src: url('https://fonts.cdnfonts.com/s/19794/KIONA-Regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-}
 
 /* Original Hero typography */
 
 :root {
   --hero-font-metropolis: 'Metropolis', sans-serif;
-  --hero-font-kiona: 'Kiona', sans-serif;
+  --hero-font-kiona: sans-serif;
 }
 
 body {

@@ -1,17 +1,52 @@
 
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
+import {
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 
 import { Navbar } from "@/components/Navbar";
 import { ContactForm } from "@/components/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contact — BLACKMOTH",
-  description:
-    "Have a project in mind? Get in touch with BLACKMOTH.",
+type Props = {
+  params: Promise<{
+    locale: string;
+  }>;
 };
 
-export default function ContactPage() {
+/* LOCALIZED SEO METADATA */
+
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { locale } = await params;
+
+  const t = await getTranslations({
+    locale,
+    namespace: "ContactPage",
+  });
+
+  return {
+    title: t("metadata.title"),
+    description: t("metadata.description"),
+  };
+}
+
+/* CONTACT PAGE */
+
+export default async function ContactPage({
+  params,
+}: Props) {
+  const { locale } = await params;
+
+  setRequestLocale(locale);
+
+  const t = await getTranslations({
+    locale,
+    namespace: "ContactPage",
+  });
+
   return (
     <>
       <Navbar />
@@ -19,33 +54,35 @@ export default function ContactPage() {
       <main className="blackmoth-contact-page flex min-h-dvh flex-col bg-[#10110F] font-inter text-[#DDD8CA] selection:bg-[#DDD8CA] selection:text-[#10110F]">
 
         {/* Main content */}
+
         <section className="mx-auto grid w-full max-w-[1600px] flex-1 items-center gap-10 px-6 pb-10 pt-28 md:px-12 lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] lg:gap-16 lg:px-16 lg:pb-8 lg:pt-24 xl:gap-24">
 
           {/* Left column */}
+
           <div className="flex min-w-0 flex-col items-start">
 
             <span className="mb-6 text-[10px] font-medium uppercase tracking-[0.2em] text-[#DDD8CA]/40">
-              01 / Get in touch
+              {t("section")}
             </span>
 
             <h1 className="blackmoth-contact-heading font-medium leading-[0.95] tracking-[-0.075em]">
-              Let&apos;s make
+              {t("headline.line1")}
               <br />
-              something
+              {t("headline.line2")}
               <br />
-              together.
+              {t("headline.line3")}
             </h1>
 
             <p className="mt-6 max-w-sm text-base leading-relaxed tracking-[-0.025em] text-[#DDD8CA]/55 md:text-lg">
-              Tell us what you have in mind.
+              {t("description.line1")}
               <br />
-              We&apos;ll take it from there.
+              {t("description.line2")}
             </p>
 
             <div className="mt-8 lg:mt-10">
 
               <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-[#DDD8CA]/40">
-                Prefer email?
+                {t("preferEmail")}
               </p>
 
               <a
@@ -66,6 +103,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right column */}
+
           <div className="w-full min-w-0">
             <ContactForm />
           </div>

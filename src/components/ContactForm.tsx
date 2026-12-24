@@ -2,6 +2,8 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 
 import {
@@ -36,6 +38,8 @@ const labelStyles =
   "blackmoth-contact-label block text-lg font-semibold leading-snug tracking-[-0.04em] text-[#DDD8CA]";
 
 export function ContactForm() {
+  const t = useTranslations("ContactForm");
+  const locale = useLocale();
   const [form, setForm] = useState(initialData);
 
   const [status, setStatus] = useState<
@@ -81,7 +85,7 @@ export function ContactForm() {
     if (!turnstileToken) {
       setStatus("error");
       setMessage(
-        "Please complete the security verification."
+        "verificationRequired"
       );
       return;
     }
@@ -109,13 +113,13 @@ export function ContactForm() {
         result = JSON.parse(raw);
       } catch {
         throw new Error(
-          "Unable to process your inquiry. Please try again."
+          "processing"
         );
       }
 
       if (!response.ok || result?.success !== true) {
         throw new Error(
-          result?.message || "Something went wrong."
+          "submission"
         );
       }
 
@@ -127,9 +131,9 @@ export function ContactForm() {
       setStatus("error");
 
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Unable to send your inquiry."
+        error instanceof Error && error.message === "processing"
+          ? "processing"
+          : "submission"
       );
 
       resetVerification();
@@ -162,16 +166,15 @@ export function ContactForm() {
         </div>
 
         <span className="mb-5 text-xs uppercase tracking-[0.2em] text-[#DDD8CA]/40">
-          Inquiry received
+          {t("success.label")}
         </span>
 
         <h2 className="text-5xl font-medium leading-none tracking-[-0.06em] md:text-6xl">
-          Talk soon.
+          {t("success.heading")}
         </h2>
 
         <p className="mt-5 max-w-sm text-base leading-relaxed text-[#DDD8CA]/55">
-          Thanks for reaching out. We&apos;ve received your
-          message and will be in touch soon.
+          {t("success.description")}
         </p>
 
         <button
@@ -184,7 +187,7 @@ export function ContactForm() {
           }}
           className="group mt-8 flex w-fit cursor-pointer items-center gap-3 border-b border-[#DDD8CA]/30 pb-2 text-sm transition-colors hover:border-[#DDD8CA]"
         >
-          Send another inquiry
+          {t("success.another")}
 
           <ArrowUpRight
             size={15}
@@ -215,7 +218,7 @@ export function ContactForm() {
             01.
           </span>
 
-          What&apos;s your name or company name?
+          {t("name.label")}
           <span className="ml-1 text-[#DDD8CA]/40">*</span>
         </label>
 
@@ -224,7 +227,7 @@ export function ContactForm() {
           name="name"
           type="text"
           autoComplete="name"
-          placeholder="Name / Company"
+          placeholder={t("name.placeholder")}
           value={form.name}
           onChange={(e) =>
             updateField("name", e.target.value)
@@ -244,7 +247,7 @@ export function ContactForm() {
             02.
           </span>
 
-          What&apos;s your email?
+          {t("email.label")}
           <span className="ml-1 text-[#DDD8CA]/40">*</span>
         </label>
 
@@ -255,7 +258,7 @@ export function ContactForm() {
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
-          placeholder="you@example.com"
+          placeholder={t("email.placeholder")}
           value={form.email}
           onChange={(e) =>
             updateField("email", e.target.value)
@@ -274,10 +277,10 @@ export function ContactForm() {
             03.
           </span>
 
-          What&apos;s your phone number?
+          {t("phone.label")}
 
           <span className="ml-2 text-xs font-normal tracking-normal text-[#DDD8CA]/35">
-            (Optional)
+            {t("optional")}
           </span>
         </label>
 
@@ -304,7 +307,7 @@ export function ContactForm() {
             04.
           </span>
 
-          Tell us about your project.
+          {t("project.label")}
           <span className="ml-1 text-[#DDD8CA]/40">*</span>
         </label>
 
@@ -312,7 +315,7 @@ export function ContactForm() {
           id="project"
           name="project"
           rows={3}
-          placeholder="Tell us a little about what you're working on..."
+          placeholder={t("project.placeholder")}
           value={form.project}
           onChange={(e) =>
             updateField("project", e.target.value)
@@ -355,7 +358,7 @@ export function ContactForm() {
                 aria-hidden="true"
               />
 
-              Privacy &amp; data protection
+              {t("privacy.heading")}
 
             </span>
 
@@ -382,23 +385,20 @@ export function ContactForm() {
           <div className="mt-3 space-y-3 border-l border-[#DDD8CA]/15 pl-4 text-xs leading-relaxed text-[#DDD8CA]/55">
 
             <p>
-              We use your information to respond to your inquiry,
-              discuss your project and protect our website.
-              We do not request sensitive personal data.
+              {t("privacy.description")}
             </p>
 
             <p>
-              Learn more about how we process your information
-              and your rights in our{" "}
+              {t("privacy.more")}{" "}
 
-              <a
-                href="/privacidad#en"
+              <Link
+                href={`/privacidad#${locale}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#DDD8CA]/80 underline underline-offset-4 transition-colors hover:text-[#DDD8CA]"
               >
-                Privacy Policy
-              </a>
+                {t("privacy.link")}
+              </Link>
               .
             </p>
 
@@ -415,6 +415,7 @@ export function ContactForm() {
               siteKey={siteKey}
               options={{
                 theme: "dark",
+                language: locale === "es" ? "es" : "en",
                 appearance: "interaction-only",
                 size: "flexible",
                 action: "contact",
@@ -441,8 +442,7 @@ export function ContactForm() {
               role="alert"
               className="text-xs text-red-400"
             >
-              Security verification is unavailable.
-              Please contact us directly by email.
+              {t("security.unavailable")}
             </p>
           )}
 
@@ -453,8 +453,7 @@ export function ContactForm() {
                 role="alert"
                 className="text-xs text-red-400"
               >
-                Security verification failed.
-                Please try again.
+                {t("security.failed")}
               </p>
 
               <button
@@ -463,7 +462,7 @@ export function ContactForm() {
                 disabled={status === "loading"}
                 className="w-fit cursor-pointer border-b border-[#DDD8CA]/30 pb-1 text-xs text-[#DDD8CA] hover:border-[#DDD8CA]"
               >
-                Retry verification ↗
+                {t("security.retry")}
               </button>
 
             </div>
@@ -477,7 +476,7 @@ export function ContactForm() {
               {turnstileToken ? (
                 <>
                   <Check size={12} />
-                  Secure connection
+                  {t("security.secure")}
                 </>
               ) : (
                 <>
@@ -485,7 +484,7 @@ export function ContactForm() {
                     size={12}
                     className="animate-spin"
                   />
-                  Verifying security
+                  {t("security.verifying")}
                 </>
               )}
             </p>
@@ -507,8 +506,8 @@ export function ContactForm() {
 
         <span aria-live="polite">
           {status === "loading"
-            ? "Sending inquiry..."
-            : "Send inquiry"}
+            ? t("sending")
+            : t("submit")}
         </span>
 
         {status === "loading" ? (
@@ -537,7 +536,7 @@ export function ContactForm() {
           role="alert"
           className="border-l border-red-400/60 pl-4 text-sm leading-relaxed text-red-400"
         >
-          {message}
+          {t(`errors.${message}`)}
         </motion.div>
       )}
 

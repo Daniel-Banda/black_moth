@@ -149,6 +149,70 @@
   "videos": "Videos ({count})",
   "photos": "Fotos ({count})",
   "showingPhotos": "Mostrando {count, plural, one {# foto} other {# fotos}}"
+},
+
+"ContactPage": {
+  "metadata": {
+    "title": "Contacto — BLACKMOTH",
+    "description": "¿Tienes un proyecto en mente? Ponte en contacto con BLACKMOTH."
+  },
+  "section": "01 / Contacto",
+  "headline": {
+    "line1": "Hagamos",
+    "line2": "algo",
+    "line3": "juntos."
+  },
+  "description": {
+    "line1": "Cuéntanos qué tienes en mente.",
+    "line2": "Nosotros nos encargamos del resto."
+  },
+  "preferEmail": "¿Prefieres el correo?"
+},
+
+"ContactForm": {
+  "name": {
+    "label": "¿Cuál es tu nombre o el de tu empresa?",
+    "placeholder": "Nombre / Empresa"
+  },
+  "email": {
+    "label": "¿Cuál es tu correo electrónico?",
+    "placeholder": "tu@ejemplo.com"
+  },
+  "phone": {
+    "label": "¿Cuál es tu número de teléfono?"
+  },
+  "project": {
+    "label": "Cuéntanos sobre tu proyecto.",
+    "placeholder": "Cuéntanos un poco sobre lo que tienes en mente..."
+  },
+  "optional": "(Opcional)",
+  "privacy": {
+    "heading": "Privacidad y protección de datos",
+    "description": "Utilizamos tu información para responder a tu solicitud, conocer tu proyecto y proteger nuestro sitio web. No solicitamos datos personales sensibles.",
+    "more": "Conoce más sobre el tratamiento de tu información y tus derechos en nuestro",
+    "link": "Aviso de Privacidad"
+  },
+  "security": {
+    "unavailable": "La verificación de seguridad no está disponible. Contáctanos directamente por correo electrónico.",
+    "failed": "La verificación de seguridad ha fallado. Inténtalo de nuevo.",
+    "retry": "Reintentar verificación ↗",
+    "secure": "Conexión segura",
+    "verifying": "Verificando seguridad"
+  },
+  "submit": "Enviar solicitud",
+  "sending": "Enviando solicitud...",
+  "success": {
+    "label": "Solicitud recibida",
+    "heading": "Hablamos pronto.",
+    "description": "Gracias por contactarnos. Hemos recibido tu mensaje y nos pondremos en contacto contigo pronto.",
+    "another": "Enviar otra solicitud"
+  },
+  "errors": {
+    "verificationRequired": "Completa la verificación de seguridad.",
+    "processing": "No pudimos procesar tu solicitud. Inténtalo de nuevo.",
+    "submission": "No pudimos enviar tu solicitud. Inténtalo de nuevo."
+  }
 }
+
 
 }

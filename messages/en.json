@@ -149,7 +149,71 @@
   "videos": "Videos ({count})",
   "photos": "Photos ({count})",
   "showingPhotos": "Showing {count, plural, one {# photo} other {# photos}}"
+},
+
+"ContactPage": {
+  "metadata": {
+    "title": "Contact — BLACKMOTH",
+    "description": "Have a project in mind? Get in touch with BLACKMOTH."
+  },
+  "section": "01 / Get in touch",
+  "headline": {
+    "line1": "Let's make",
+    "line2": "something",
+    "line3": "together."
+  },
+  "description": {
+    "line1": "Tell us what you have in mind.",
+    "line2": "We'll take it from there."
+  },
+  "preferEmail": "Prefer email?"
+},
+
+"ContactForm": {
+  "name": {
+    "label": "What's your name or company name?",
+    "placeholder": "Name / Company"
+  },
+  "email": {
+    "label": "What's your email?",
+    "placeholder": "you@example.com"
+  },
+  "phone": {
+    "label": "What's your phone number?"
+  },
+  "project": {
+    "label": "Tell us about your project.",
+    "placeholder": "Tell us a little about what you're working on..."
+  },
+  "optional": "(Optional)",
+  "privacy": {
+    "heading": "Privacy & data protection",
+    "description": "We use your information to respond to your inquiry, discuss your project and protect our website. We do not request sensitive personal data.",
+    "more": "Learn more about how we process your information and your rights in our",
+    "link": "Privacy Policy"
+  },
+  "security": {
+    "unavailable": "Security verification is unavailable. Please contact us directly by email.",
+    "failed": "Security verification failed. Please try again.",
+    "retry": "Retry verification ↗",
+    "secure": "Secure connection",
+    "verifying": "Verifying security"
+  },
+  "submit": "Send inquiry",
+  "sending": "Sending inquiry...",
+  "success": {
+    "label": "Inquiry received",
+    "heading": "Talk soon.",
+    "description": "Thanks for reaching out. We've received your message and will be in touch soon.",
+    "another": "Send another inquiry"
+  },
+  "errors": {
+    "verificationRequired": "Please complete the security verification.",
+    "processing": "Unable to process your inquiry. Please try again.",
+    "submission": "Unable to send your inquiry. Please try again."
+  }
 }
+
 
 
 }

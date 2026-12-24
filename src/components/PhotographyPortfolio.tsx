@@ -1,9 +1,16 @@
+
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpRight,
+} from "lucide-react";
 
 export interface PhotoItem {
   id: string;
@@ -12,17 +19,17 @@ export interface PhotoItem {
   location: string;
   year: string;
   gear: string;
-  // Reemplaza por tu ruta local en public/photos/... o un enlace externo
   imageUrl?: string;
-  aspectClass: string; // Controla la proporción para dar ritmo visual
+  aspectClass: string;
 }
 
-const photos: PhotoItem[] = [
+/* DATOS PERMANENTES DE LAS FOTOGRAFÍAS */
+
+const photoData = [
   {
     id: "01",
-    title: "Concrete & Shadow",
+    key: "concreteShadow",
     category: "Architecture",
-    location: "Colima",
     year: "2026",
     gear: "Sony a6700 • 24mm",
     imageUrl: "",
@@ -30,9 +37,8 @@ const photos: PhotoItem[] = [
   },
   {
     id: "02",
-    title: "Morning Stillness",
+    key: "morningStillness",
     category: "Hospitality",
-    location: "Costa Alegre",
     year: "2026",
     gear: "Sony a6700 • 35mm",
     imageUrl: "",
@@ -40,9 +46,8 @@ const photos: PhotoItem[] = [
   },
   {
     id: "03",
-    title: "Warm Minimalism",
+    key: "warmMinimalism",
     category: "Architecture",
-    location: "Comala",
     year: "2026",
     gear: "Sony a6700 • 18mm",
     imageUrl: "",
@@ -50,9 +55,8 @@ const photos: PhotoItem[] = [
   },
   {
     id: "04",
-    title: "After Dusk",
+    key: "afterDusk",
     category: "Editorial",
-    location: "México",
     year: "2026",
     gear: "Sony a6700 • 50mm",
     imageUrl: "",
@@ -60,9 +64,8 @@ const photos: PhotoItem[] = [
   },
   {
     id: "05",
-    title: "Courtyard Geometry",
+    key: "courtyardGeometry",
     category: "Architecture",
-    location: "Colima",
     year: "2026",
     gear: "Sony a6700 • 24mm",
     imageUrl: "",
@@ -70,48 +73,97 @@ const photos: PhotoItem[] = [
   },
   {
     id: "06",
-    title: "Coastal Texture",
+    key: "coastalTexture",
     category: "Hospitality",
-    location: "Manzanillo",
     year: "2026",
     gear: "Sony a6700 • 35mm",
     imageUrl: "",
     aspectClass: "aspect-[16/10]",
   },
-];
+] as const;
 
-const categories = ["All", "Architecture", "Hospitality", "Editorial"] as const;
+/* IDENTIFICADORES INTERNOS DE CATEGORÍAS */
+
+const categories = [
+  "All",
+  "Architecture",
+  "Hospitality",
+  "Editorial",
+] as const;
 
 export function PhotographyPortfolio() {
+  const t = useTranslations("PhotographyPortfolio");
+
   const [activeCategory, setActiveCategory] =
     useState<(typeof categories)[number]>("All");
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const [selectedIndex, setSelectedIndex] =
+    useState<number | null>(null);
+
+  /* CONSTRUIR FOTOGRAFÍAS EN EL IDIOMA ACTUAL */
+
+  const photos: PhotoItem[] = photoData.map((photo) => ({
+    id: photo.id,
+    title: t(`photos.${photo.key}.title`),
+    category: photo.category,
+    location: t(`photos.${photo.key}.location`),
+    year: photo.year,
+    gear: photo.gear,
+    imageUrl: photo.imageUrl,
+    aspectClass: photo.aspectClass,
+  }));
+
+  /* FILTRADO */
 
   const filtered =
     activeCategory === "All"
       ? photos
-      : photos.filter((p) => p.category === activeCategory);
+      : photos.filter(
+          (photo) => photo.category === activeCategory
+        );
 
-  const handlePrev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (selectedIndex === null) return;
-    setSelectedIndex((selectedIndex - 1 + filtered.length) % filtered.length);
+  /* NAVEGACIÓN DEL LIGHTBOX */
+
+  const handlePrev = (event: React.MouseEvent) => {
+    event.stopPropagation();
+
+    setSelectedIndex((current) => {
+      if (current === null || filtered.length === 0) {
+        return null;
+      }
+
+      return (
+        (current - 1 + filtered.length) %
+        filtered.length
+      );
+    });
   };
 
-  const handleNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (selectedIndex === null) return;
-    setSelectedIndex((selectedIndex + 1) % filtered.length);
+  const handleNext = (event: React.MouseEvent) => {
+    event.stopPropagation();
+
+    setSelectedIndex((current) => {
+      if (current === null || filtered.length === 0) {
+        return null;
+      }
+
+      return (current + 1) % filtered.length;
+    });
   };
 
-  const selectedPhoto = selectedIndex !== null ? filtered[selectedIndex] : null;
+  const selectedPhoto =
+    selectedIndex !== null
+      ? filtered[selectedIndex] ?? null
+      : null;
 
   return (
     <section
       id="photography"
       className="w-full max-w-[1440px] mx-auto px-5 md:px-10 py-24 md:py-28 border-t border-[#DDD8CA]/10"
     >
-      {/* Encabezado y filtros */}
+
+      {/* ENCABEZADO Y FILTROS */}
+
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -121,35 +173,40 @@ export function PhotographyPortfolio() {
       >
         <div>
           <p className="font-mono text-xs tracking-widest uppercase text-[#939583] mb-2">
-            02 / Stills
+            {t("section")}
           </p>
+
           <h2 className="text-3xl md:text-5xl font-bold text-[#DDD8CA]">
-            Photography
+            {t("heading")}
           </h2>
         </div>
 
-        {/* Botones de filtro */}
+        {/* FILTROS */}
+
         <div className="flex flex-wrap gap-2">
-          {categories.map((cat) => (
+          {categories.map((category) => (
             <button
-              key={cat}
+              key={category}
+              type="button"
+              aria-pressed={activeCategory === category}
               onClick={() => {
-                setActiveCategory(cat);
+                setActiveCategory(category);
                 setSelectedIndex(null);
               }}
-              className={`px-4 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-widest transition-all cursor-pointer border ${
-                activeCategory === cat
+              className={`px-3 sm:px-4 py-1.5 rounded-full font-mono text-[9px] sm:text-[10px] uppercase tracking-widest transition-all cursor-pointer border ${
+                activeCategory === category
                   ? "bg-[#DDD8CA] text-[#10110F] border-[#DDD8CA]"
                   : "border-[#DDD8CA]/15 text-[#939583] hover:text-[#DDD8CA] hover:border-[#414936]"
               }`}
             >
-              {cat}
+              {t(`categories.${category}`)}
             </button>
           ))}
         </div>
       </motion.div>
 
-      {/* Grid tipo Masonry en 2-3 columnas */}
+      {/* GRID MASONRY */}
+
       <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 md:gap-6 space-y-5 md:space-y-6">
         {filtered.map((photo, index) => (
           <motion.article
@@ -158,11 +215,28 @@ export function PhotographyPortfolio() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, delay: index * 0.05 }}
+            transition={{
+              duration: 0.55,
+              delay: index * 0.05,
+            }}
             onClick={() => setSelectedIndex(index)}
-            className={`group relative break-inside-avoid ${photo.aspectClass} w-full rounded-3xl overflow-hidden bg-[#161714] border border-[#DDD8CA]/10 hover:border-[#414936] transition-all duration-500 cursor-pointer`}
+            onKeyDown={(event) => {
+              if (
+                event.key === "Enter" ||
+                event.key === " "
+              ) {
+                event.preventDefault();
+                setSelectedIndex(index);
+              }
+            }}
+            role="button"
+            tabIndex={0}
+            aria-label={`${t("openPhoto")}: ${photo.title}`}
+            className={`group relative break-inside-avoid ${photo.aspectClass} w-full rounded-3xl overflow-hidden bg-[#161714] border border-[#DDD8CA]/10 hover:border-[#414936] transition-all duration-500 cursor-pointer focus-visible:outline focus-visible:outline-[#DDD8CA]`}
           >
-            {/* Imagen o placeholder editorial */}
+
+            {/* IMAGEN O PLACEHOLDER */}
+
             {photo.imageUrl ? (
               <img
                 src={photo.imageUrl}
@@ -171,57 +245,69 @@ export function PhotographyPortfolio() {
               />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#1b1d18] to-[#10110F]">
+
                 <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#939583]/60 mb-2">
-                  {photo.category}
+                  {t(`categories.${photo.category}`)}
                 </span>
+
                 <p className="font-mono text-[11px] text-[#DDD8CA]/40">
-                  Agrega tu foto en <span className="text-[#DDD8CA]/70">imageUrl</span>
+                  {t("comingSoon")}
                 </p>
+
               </div>
             )}
 
-            {/* Overlay al hacer hover */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#10110F]/90 via-[#10110F]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 p-6 flex flex-col justify-between">
-              <div className="flex justify-between items-center font-mono text-[10px] text-[#DDD8CA]/80">
+            {/* OVERLAY */}
+
+            <div className="absolute inset-0 bg-gradient-to-t from-[#10110F]/90 via-[#10110F]/20 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-400 p-5 sm:p-6 flex flex-col justify-between">
+
+              <div className="flex justify-between items-center gap-3 font-mono text-[10px] text-[#DDD8CA]/80">
                 <span>{photo.id}</span>
+
                 <span className="px-2.5 py-1 rounded-full bg-[#252C22]/80 tracking-widest uppercase">
-                  {photo.category}
+                  {t(`categories.${photo.category}`)}
                 </span>
               </div>
 
-              <div className="flex items-end justify-between">
-                <div>
+              <div className="flex items-end justify-between gap-3">
+                <div className="min-w-0">
                   <p className="font-mono text-[10px] text-[#939583] uppercase tracking-widest">
                     {photo.location} — {photo.year}
                   </p>
+
                   <h3 className="text-xl font-bold text-[#DDD8CA] mt-0.5">
                     {photo.title}
                   </h3>
                 </div>
-                <div className="w-9 h-9 rounded-full bg-[#873C22] flex items-center justify-center text-[#DDD8CA]">
+
+                <div className="w-9 h-9 rounded-full bg-[#873C22] flex items-center justify-center text-[#DDD8CA] shrink-0">
                   <ArrowUpRight size={16} />
                 </div>
               </div>
+
             </div>
           </motion.article>
         ))}
       </div>
 
-      {/* Botón Ver más -> /work?tab=photos */}
+      {/* BOTÓN GALERÍA COMPLETA */}
+
       <div className="mt-14 flex justify-center">
         <Link
           href="/work?tab=photos"
-          className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-[#DDD8CA]/20 font-mono text-xs uppercase tracking-widest text-[#DDD8CA] hover:border-[#873C22] hover:bg-[#873C22] transition-all duration-300"
+          className="group inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 rounded-full border border-[#DDD8CA]/20 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-[#DDD8CA] hover:border-[#873C22] hover:bg-[#873C22] transition-all duration-300"
         >
-          <span>Ver galería completa</span>
+          <span>{t("viewGallery")}</span>
+
           <ArrowUpRight
             size={15}
-            className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+            className="shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
           />
         </Link>
       </div>
 
-      {/* Lightbox a pantalla completa */}
+      {/* LIGHTBOX A PANTALLA COMPLETA */}
+
       <AnimatePresence>
         {selectedPhoto && (
           <motion.div
@@ -229,35 +315,58 @@ export function PhotographyPortfolio() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedIndex(null)}
-            className="fixed inset-0 z-50 bg-[#10110F]/95 backdrop-blur-md flex flex-col justify-between p-4 md:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedPhoto.title}
+            className="fixed inset-0 z-[60] bg-[#10110F]/95 backdrop-blur-md flex flex-col justify-between p-4 md:p-8 overflow-y-auto overscroll-contain"
           >
-            {/* Barra superior */}
-            <div className="flex items-center justify-between w-full max-w-6xl mx-auto">
-              <div className="font-mono text-xs text-[#939583]">
-                <span className="text-[#DDD8CA]">{selectedPhoto.id}</span>
-                <span className="mx-2 text-[#414936]">/</span>
+
+            {/* BARRA SUPERIOR */}
+
+            <div className="flex items-center justify-between gap-4 w-full max-w-6xl mx-auto shrink-0">
+
+              <div className="font-mono text-[10px] sm:text-xs text-[#939583]">
+                <span className="text-[#DDD8CA]">
+                  {selectedPhoto.id}
+                </span>
+
+                <span className="mx-2 text-[#414936]">
+                  /
+                </span>
+
                 <span className="uppercase tracking-widest">
                   {selectedPhoto.title}
                 </span>
               </div>
+
               <button
+                type="button"
                 onClick={() => setSelectedIndex(null)}
-                className="p-2.5 rounded-full border border-[#DDD8CA]/15 text-[#939583] hover:text-[#DDD8CA] hover:border-[#873C22] transition-colors cursor-pointer"
-                aria-label="Cerrar foto"
+                className="p-2.5 rounded-full border border-[#DDD8CA]/15 text-[#939583] hover:text-[#DDD8CA] hover:border-[#873C22] transition-colors cursor-pointer shrink-0"
+                aria-label={t("closePhoto")}
               >
                 <X size={18} />
               </button>
+
             </div>
 
-            {/* Imagen central con controles */}
-            <div className="relative flex-1 flex items-center justify-center my-4 max-w-6xl w-full mx-auto">
+            {/* IMAGEN CENTRAL Y CONTROLES */}
+
+            <div className="relative flex-1 min-h-0 flex items-center justify-center my-4 max-w-6xl w-full mx-auto">
+
+              {/* ANTERIOR */}
+
               <button
+                type="button"
                 onClick={handlePrev}
-                className="absolute left-0 md:-left-4 z-10 p-3 rounded-full bg-[#161714]/80 border border-[#DDD8CA]/15 text-[#DDD8CA] hover:border-[#873C22] transition-colors cursor-pointer"
-                aria-label="Anterior"
+                disabled={filtered.length <= 1}
+                className="absolute left-0 md:-left-4 z-10 p-2.5 md:p-3 rounded-full bg-[#161714]/80 border border-[#DDD8CA]/15 text-[#DDD8CA] hover:border-[#873C22] transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-default"
+                aria-label={t("previous")}
               >
                 <ChevronLeft size={20} />
               </button>
+
+              {/* FOTOGRAFÍA */}
 
               <motion.div
                 key={selectedPhoto.id}
@@ -265,43 +374,60 @@ export function PhotographyPortfolio() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.25 }}
-                onClick={(e) => e.stopPropagation()}
-                className="w-full max-h-[70vh] flex items-center justify-center"
+                onClick={(event) => event.stopPropagation()}
+                className="w-full max-h-[70dvh] flex items-center justify-center"
               >
                 {selectedPhoto.imageUrl ? (
                   <img
                     src={selectedPhoto.imageUrl}
                     alt={selectedPhoto.title}
-                    className="max-h-[70vh] w-auto rounded-2xl object-contain"
+                    className="max-h-[70dvh] max-w-full w-auto rounded-2xl object-contain"
                   />
                 ) : (
-                  <div className="w-full max-w-2xl aspect-[16/10] rounded-3xl border border-[#DDD8CA]/15 bg-[#161714] flex flex-col items-center justify-center text-center p-8">
-                    <p className="font-mono text-xs uppercase tracking-widest text-[#939583] mb-2">
-                      {selectedPhoto.category} — {selectedPhoto.location}
+                  <div className="w-full max-w-2xl aspect-[16/10] rounded-3xl border border-[#DDD8CA]/15 bg-[#161714] flex flex-col items-center justify-center text-center px-12 py-6 md:p-8">
+
+                    <p className="font-mono text-[9px] sm:text-xs uppercase tracking-widest text-[#939583] mb-2">
+                      {t(
+                        `categories.${selectedPhoto.category}`
+                      )}{" "}
+                      — {selectedPhoto.location}
                     </p>
-                    <p className="text-2xl font-bold text-[#DDD8CA]">
+
+                    <p className="text-xl sm:text-2xl font-bold text-[#DDD8CA]">
                       {selectedPhoto.title}
                     </p>
+
                   </div>
                 )}
               </motion.div>
 
+              {/* SIGUIENTE */}
+
               <button
+                type="button"
                 onClick={handleNext}
-                className="absolute right-0 md:-right-4 z-10 p-3 rounded-full bg-[#161714]/80 border border-[#DDD8CA]/15 text-[#DDD8CA] hover:border-[#873C22] transition-colors cursor-pointer"
-                aria-label="Siguiente"
+                disabled={filtered.length <= 1}
+                className="absolute right-0 md:-right-4 z-10 p-2.5 md:p-3 rounded-full bg-[#161714]/80 border border-[#DDD8CA]/15 text-[#DDD8CA] hover:border-[#873C22] transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-default"
+                aria-label={t("next")}
               >
                 <ChevronRight size={20} />
               </button>
+
             </div>
 
-            {/* Pie de foto técnico */}
-            <div className="flex flex-wrap items-center justify-between gap-4 w-full max-w-6xl mx-auto font-mono text-[11px] uppercase tracking-widest text-[#939583] border-t border-[#DDD8CA]/10 pt-4">
+            {/* PIE DE FOTO TÉCNICO */}
+
+            <div className="flex flex-wrap items-center justify-between gap-3 md:gap-4 w-full max-w-6xl mx-auto font-mono text-[9px] sm:text-[11px] uppercase tracking-widest text-[#939583] border-t border-[#DDD8CA]/10 pt-4 shrink-0">
+
               <span>{selectedPhoto.gear}</span>
+
               <span>
-                {selectedPhoto.location} • {selectedPhoto.year}
+                {selectedPhoto.location} •{" "}
+                {selectedPhoto.year}
               </span>
+
             </div>
+
           </motion.div>
         )}
       </AnimatePresence>

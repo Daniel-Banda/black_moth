@@ -100,6 +100,49 @@
       "description": "Minimalist visual journeys highlighting architectural design, natural light and brand value."
     }
   }
+},
+
+"PhotographyPortfolio": {
+  "section": "02 / Stills",
+  "heading": "Photography",
+  "viewGallery": "View full gallery",
+  "comingSoon": "Coming soon",
+  "openPhoto": "View photograph",
+  "closePhoto": "Close photograph",
+  "previous": "Previous photograph",
+  "next": "Next photograph",
+  "categories": {
+    "All": "All",
+    "Architecture": "Architecture",
+    "Hospitality": "Hospitality",
+    "Editorial": "Editorial"
+  },
+  "photos": {
+    "concreteShadow": {
+      "title": "Concrete & Shadow",
+      "location": "Colima"
+    },
+    "morningStillness": {
+      "title": "Morning Stillness",
+      "location": "Costa Alegre"
+    },
+    "warmMinimalism": {
+      "title": "Warm Minimalism",
+      "location": "Comala"
+    },
+    "afterDusk": {
+      "title": "After Dusk",
+      "location": "Mexico"
+    },
+    "courtyardGeometry": {
+      "title": "Courtyard Geometry",
+      "location": "Colima"
+    },
+    "coastalTexture": {
+      "title": "Coastal Texture",
+      "location": "Manzanillo"
+    }
+  }
 }
 
 

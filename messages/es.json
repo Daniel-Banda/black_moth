@@ -100,6 +100,49 @@
       "description": "Recorridos visuales minimalistas que resaltan el diseño arquitectónico, la luz natural y el valor de la marca."
     }
   }
+},
+
+"PhotographyPortfolio": {
+  "section": "02 / Fotografía",
+  "heading": "Fotografía",
+  "viewGallery": "Ver galería completa",
+  "comingSoon": "Próximamente",
+  "openPhoto": "Ver fotografía",
+  "closePhoto": "Cerrar fotografía",
+  "previous": "Fotografía anterior",
+  "next": "Fotografía siguiente",
+  "categories": {
+    "All": "Todas",
+    "Architecture": "Arquitectura",
+    "Hospitality": "Hospitalidad",
+    "Editorial": "Editorial"
+  },
+  "photos": {
+    "concreteShadow": {
+      "title": "Concreto y sombra",
+      "location": "Colima"
+    },
+    "morningStillness": {
+      "title": "Calma matutina",
+      "location": "Costa Alegre"
+    },
+    "warmMinimalism": {
+      "title": "Minimalismo cálido",
+      "location": "Comala"
+    },
+    "afterDusk": {
+      "title": "Tras el ocaso",
+      "location": "México"
+    },
+    "courtyardGeometry": {
+      "title": "Geometría del patio",
+      "location": "Colima"
+    },
+    "coastalTexture": {
+      "title": "Texturas costeras",
+      "location": "Manzanillo"
+    }
+  }
 }
 
 }

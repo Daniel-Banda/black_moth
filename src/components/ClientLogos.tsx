@@ -1,6 +1,8 @@
+
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 const clients = [
   {
@@ -75,20 +77,27 @@ const clients = [
 ];
 
 export function ClientLogos() {
+  const t = useTranslations("ClientLogos");
+
   // Duplicamos la lista para que el loop infinito no tenga cortes
   const duplicated = [...clients, ...clients];
 
   return (
     <section className="relative w-full bg-[#10110F] border-y border-[#DDD8CA]/10 py-10 overflow-hidden">
-      {/* Gradientes laterales para que los logos aparezcan y desaparezcan suave */}
+
+      {/* Gradientes laterales */}
       <div className="pointer-events-none absolute inset-y-0 left-0 w-24 md:w-40 bg-gradient-to-r from-[#10110F] to-transparent z-10" />
+
       <div className="pointer-events-none absolute inset-y-0 right-0 w-24 md:w-40 bg-gradient-to-l from-[#10110F] to-transparent z-10" />
 
       <div className="flex flex-col gap-6">
+
+        {/* Encabezado */}
         <p className="text-center font-mono text-[10px] tracking-[0.28em] uppercase text-[#939583]/70">
-          Selected Partners &amp; Brands
+          {t("heading")}
         </p>
 
+        {/* Carrusel infinito */}
         <div className="flex overflow-hidden group">
           <motion.div
             animate={{ x: ["0%", "-50%"] }}
@@ -110,6 +119,7 @@ export function ClientLogos() {
             ))}
           </motion.div>
         </div>
+
       </div>
     </section>
   );

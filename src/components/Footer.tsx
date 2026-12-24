@@ -2,10 +2,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { MothLogo } from "./MothLogo";
 
 export function Footer() {
+  const t = useTranslations("Footer");
   const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
@@ -27,13 +29,13 @@ export function Footer() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-16 border-b border-[#10110F]/15">
           <div>
             <p className="font-mono text-xs tracking-widest uppercase text-[#10110F]/60 mb-4">
-              03 / Contact
+              {t("section")}
             </p>
 
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#10110F] leading-tight">
-              Different by{" "}
+              {t("headline")}{" "}
               <span className="font-script font-normal text-5xl md:text-7xl text-[#10110F]">
-                instinct.
+                {t("headlineAccent")}
               </span>
             </h2>
           </div>
@@ -42,19 +44,19 @@ export function Footer() {
             href="/contact"
             className="inline-block w-fit px-8 py-4 rounded-full bg-[#873C22] text-[#DDD8CA] font-mono text-xs uppercase tracking-widest hover:bg-[#10110F] transition-colors cursor-pointer"
           >
-            Let&apos;s create
+            {t("cta")}
           </Link>
         </div>
 
         {/* Parte media: Enlaces organizados por columnas */}
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 py-14 border-b border-[#10110F]/15">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10 md:gap-10 py-14 border-b border-[#10110F]/15">
 
           {/* Columna 1: Navegación */}
 
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
-              Sitemap
+              {t("sitemap")}
             </p>
 
             <ul className="space-y-2.5 text-sm font-medium">
@@ -63,7 +65,7 @@ export function Footer() {
                   href="/"
                   className="hover:text-[#873C22] transition-colors"
                 >
-                  Inicio
+                  {t("home")}
                 </Link>
               </li>
 
@@ -72,7 +74,7 @@ export function Footer() {
                   href="/work"
                   className="hover:text-[#873C22] transition-colors"
                 >
-                  Videos
+                  {t("videos")}
                 </Link>
               </li>
 
@@ -81,7 +83,7 @@ export function Footer() {
                   href="/work?tab=photos"
                   className="hover:text-[#873C22] transition-colors"
                 >
-                  Fotografía
+                  {t("photography")}
                 </Link>
               </li>
 
@@ -90,7 +92,7 @@ export function Footer() {
                   href="/contact"
                   className="hover:text-[#873C22] transition-colors cursor-pointer"
                 >
-                  Contacto
+                  {t("contact")}
                 </Link>
               </li>
             </ul>
@@ -100,7 +102,7 @@ export function Footer() {
 
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
-              Redes
+              {t("socials")}
             </p>
 
             <ul className="space-y-2.5 text-sm font-medium">
@@ -154,23 +156,23 @@ export function Footer() {
 
           {/* Columna 3: Contacto */}
 
-          <div>
+          <div className="min-w-0">
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
-              Contacto
+              {t("contact")}
             </p>
 
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <a
                   href="mailto:blackmoth.inbox@gmail.com"
-                  className="hover:text-[#873C22] transition-colors"
+                  className="block break-all hover:text-[#873C22] transition-colors"
                 >
                   blackmoth.inbox@gmail.com
                 </a>
               </li>
 
               <li className="text-[#10110F]/70 font-normal">
-                Colima, México
+                {t("location")}
               </li>
             </ul>
           </div>
@@ -179,7 +181,7 @@ export function Footer() {
 
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
-              Legales
+              {t("legal")}
             </p>
 
             <ul className="space-y-2.5 text-sm font-medium">
@@ -188,7 +190,7 @@ export function Footer() {
                   href="/privacidad"
                   className="hover:text-[#873C22] transition-colors"
                 >
-                  Aviso de Privacidad
+                  {t("privacy")}
                 </Link>
               </li>
 
@@ -197,7 +199,7 @@ export function Footer() {
                   href="/terminos"
                   className="hover:text-[#873C22] transition-colors"
                 >
-                  Términos y Condiciones
+                  {t("terms")}
                 </Link>
               </li>
 
@@ -207,7 +209,7 @@ export function Footer() {
                   onClick={openCookiePreferences}
                   className="cursor-pointer text-left hover:text-[#873C22] transition-colors focus-visible:outline focus-visible:outline-offset-4"
                 >
-                  Preferencias de cookies
+                  {t("cookies")}
                 </button>
               </li>
             </ul>
@@ -230,8 +232,7 @@ export function Footer() {
           </div>
 
           <p>
-            © {year ?? 2026} black moth. — A VISUAL LANGUAGE
-            FOR SPACES & BRANDS
+            © {year ?? 2026} black moth. — {t("tagline")}
           </p>
         </div>
       </div>

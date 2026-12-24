@@ -1,22 +1,33 @@
-
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 
+type Props = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | BLACKMOTH",
-  description:
-    "Learn how BLACKMOTH collects, uses and protects your personal information.",
-  alternates: {
-    canonical: "https://blackmoth.com.mx/privacidad",
-  },
-  robots: {
-    index: false,
-    follow: true,
-  },
-};
+function getLanguage(locale: string): "en" | "es" {
+  if (locale !== "en" && locale !== "es") notFound();
+  return locale;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const language = getLanguage((await params).locale);
+  const es = language === "es";
+  return {
+    title: es ? "Aviso de Privacidad | BLACKMOTH" : "Privacy Policy | BLACKMOTH",
+    description: es ? "Conoce cómo BLACKMOTH recopila, utiliza y protege tu información personal." : "Learn how BLACKMOTH collects, uses and protects your personal information.",
+    alternates: {
+      canonical: `https://blackmoth.com.mx/${language}/privacidad`,
+      languages: {
+        en: "https://blackmoth.com.mx/en/privacidad",
+        es: "https://blackmoth.com.mx/es/privacidad",
+      },
+    },
+    robots: { index: false, follow: true },
+  };
+}
 
 const email = "blackmoth.inbox@gmail.com";
 
@@ -96,11 +107,13 @@ const sections = [
       "Nuestro sitio web puede utilizar cookies, almacenamiento del navegador y otras tecnologías relacionadas con su funcionamiento y seguridad.",
       "Los reproductores multimedia y servicios externos pueden utilizar tecnologías propias conforme a sus respectivas políticas de privacidad.",
       "Puedes administrar estas tecnologías mediante la configuración de tu navegador.",
+      "Utilizamos Google Tag Manager para activar herramientas de analítica opcionales únicamente cuando aceptas las cookies. Puedes cambiar tu preferencia desde el enlace de preferencias de cookies del sitio. La preferencia se guarda en el navegador durante 180 días.",
     ],
     en: [
       "Our website may use cookies, browser storage and other technologies related to its functionality and security.",
       "Media players and external services may use their own technologies in accordance with their respective privacy policies.",
       "You can manage these technologies through your browser settings.",
+      "We use Google Tag Manager to activate optional analytics tools only when you accept cookies. You can change your preference using the website’s cookie preferences link. Your preference is stored in your browser for 180 days.",
     ],
   },
   {
@@ -134,7 +147,10 @@ const sections = [
 ];
 
 
-export default function PrivacyPage() {
+export default async function PrivacyPage({ params }: Props) {
+  const language = getLanguage((await params).locale);
+  setRequestLocale(language);
+  const es = language === "es";
   return (
     <main className="min-h-dvh bg-[#10110F] font-inter text-[#DDD8CA] selection:bg-[#DDD8CA] selection:text-[#10110F]">
       <Navbar />
@@ -142,22 +158,22 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-[1440px] px-6 pb-24 pt-32 md:px-16 md:pt-40">
         <div className="mb-16 border-b border-[#DDD8CA]/15 pb-12 md:mb-24">
           <p className="mb-6 text-xs uppercase tracking-[0.25em] text-[#DDD8CA]/40">
-            Legal — 01
+            {es ? "Legal — 01" : "Legal — 01"}
           </p>
 
           <h1 className="text-[clamp(3rem,7.5vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.075em]">
-            Privacy
+            {es ? "Aviso de" : "Privacy"}
             <br />
-            Policy.
+            {es ? "privacidad." : "Policy."}
           </h1>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <span className="text-sm text-[#DDD8CA]/50">
-              Aviso de privacidad
+              {es ? "Protección de datos personales" : "Personal data protection"}
             </span>
 
             <span className="text-xs text-[#DDD8CA]/35">
-              Last updated — December 24, 2026
+              {es ? "Última actualización — 24 de diciembre de 2026" : "Last updated — December 24, 2026"}
             </span>
           </div>
         </div>
@@ -166,31 +182,19 @@ export default function PrivacyPage() {
           <aside>
             <div className="lg:sticky lg:top-28">
               <p className="mb-5 text-xs uppercase tracking-[0.2em] text-[#DDD8CA]/35">
-                Language
+                {es ? "Contenido" : "Contents"}
               </p>
-
-              <nav
-                aria-label="Document language"
-                className="flex flex-col items-start gap-4"
-              >
-                <a
-                  href="#es"
-                  className="border-b border-[#DDD8CA]/30 pb-1 text-sm transition-colors hover:border-[#DDD8CA]"
-                >
-                  Español — ES
-                </a>
-
-                <a
-                  href="#en"
-                  className="border-b border-[#DDD8CA]/30 pb-1 text-sm transition-colors hover:border-[#DDD8CA]"
-                >
-                  English — EN
-                </a>
+              <nav aria-label={es ? "Índice del documento" : "Document contents"} className="flex flex-col items-start gap-4">
+                {sections.map((section, index) => (
+                  <a key={section.title} href={`#section-${index + 1}`} className="border-b border-[#DDD8CA]/30 pb-1 text-sm transition-colors hover:border-[#DDD8CA]">
+                    {es ? section.title : section.enTitle}
+                  </a>
+                ))}
               </nav>
 
               <div className="mt-12 hidden border-t border-[#DDD8CA]/10 pt-6 lg:block">
                 <p className="mb-3 text-xs text-[#DDD8CA]/35">
-                  Privacy inquiries
+                  {es ? "Consultas de privacidad" : "Privacy inquiries"}
                 </p>
 
                 <a
@@ -204,26 +208,13 @@ export default function PrivacyPage() {
           </aside>
 
           <div className="max-w-3xl">
-            {(["es", "en"] as const).map((language) => (
-              <article
-                key={language}
-                id={language}
-                lang={language}
-                className={`scroll-mt-28 ${
-                  language === "en"
-                    ? "mt-24 border-t border-[#DDD8CA]/20 pt-16"
-                    : ""
-                }`}
-              >
+            <article id={language} lang={language} className="scroll-mt-28">
                 <p className="mb-12 text-xs uppercase tracking-[0.2em] text-[#DDD8CA]/40">
-                  {language === "es"
-                    ? "Versión en español"
-                    : "English version"}
+                  {es ? "Versión en español" : "English version"}
                 </p>
-
                 <div className="space-y-12">
                   {sections.map((section, index) => (
-                    <section key={section.title}>
+                    <section key={section.title} id={`section-${index + 1}`} className="scroll-mt-28">
                       <h2 className="mb-5 flex items-baseline gap-4 text-xl font-medium tracking-[-0.03em] md:text-2xl">
                         <span className="text-xs tabular-nums text-[#DDD8CA]/35">
                           {String(index + 1).padStart(2, "0")}
@@ -243,11 +234,10 @@ export default function PrivacyPage() {
                   ))}
                 </div>
               </article>
-            ))}
 
             <div className="mt-20 border-t border-[#DDD8CA]/15 pt-10">
               <p className="mb-4 text-xs uppercase tracking-[0.2em] text-[#DDD8CA]/40">
-                Questions?
+                {es ? "¿Preguntas?" : "Questions?"}
               </p>
 
               <a
@@ -269,28 +259,28 @@ export default function PrivacyPage() {
 
       <footer className="border-t border-[#DDD8CA]/10">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-6 py-8 text-xs text-[#DDD8CA]/40 md:flex-row md:items-center md:justify-between md:px-16">
-          <span>© BLACKMOTH. All rights reserved.</span>
+          <span>© BLACKMOTH. {es ? "Todos los derechos reservados." : "All rights reserved."}</span>
 
           <div className="flex flex-wrap gap-6">
             <Link
               href="/"
               className="transition-colors hover:text-[#DDD8CA]"
             >
-              Home
+              {es ? "Inicio" : "Home"}
             </Link>
 
             <Link
               href="/terminos"
               className="transition-colors hover:text-[#DDD8CA]"
             >
-              Terms & Conditions
+              {es ? "Términos y Condiciones" : "Terms & Conditions"}
             </Link>
 
             <Link
               href="/contact"
               className="transition-colors hover:text-[#DDD8CA]"
             >
-              Contact
+              {es ? "Contacto" : "Contact"}
             </Link>
           </div>
         </div>

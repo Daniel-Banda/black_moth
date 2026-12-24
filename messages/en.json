@@ -9,12 +9,12 @@
     "title": "black moth. | Independent Creative House",
     "description": "Different by instinct. Audiovisual production, creative direction & FPV cinema."
   },
-  "Navbar": {
-    "home": "Home",
-    "work": "Work",
-    "videos": "Videos",
-    "photography": "Photography",
-    "contact": "Contact"
+ "Navbar": {
+  "home": "Home",
+  "work": "Work",
+  "videos": "Videos",
+  "photography": "Photography",
+  "contact": "Contact"
   },
   "Footer": {
     "section": "03 / Contact",
@@ -42,8 +42,11 @@
     "accept": "Accept"
   },
   "Language": {
-    "label": "Select language",
-    "english": "English",
-    "spanish": "Spanish"
-  }
+  "label": "Select language",
+  "english": "English",
+  "spanish": "Spanish"
+ }
 }
+
+
+

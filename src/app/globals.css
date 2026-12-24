@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
@@ -57,4 +58,204 @@ body {
 /* Film grain */
 .film-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================
+   BLACKMOTH — CONTACT PAGE
+   ========================================= */
+
+.blackmoth-contact-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.blackmoth-contact-heading {
+  font-size: clamp(3.25rem, 7vw, 6.75rem);
+}
+
+.blackmoth-contact-card {
+  padding: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.blackmoth-contact-form {
+  gap: 1.25rem;
+}
+
+.blackmoth-contact-label {
+  font-size: 1.125rem;
+}
+
+.blackmoth-project-input {
+  min-height: 85px;
+  max-height: 220px;
+}
+
+
+/* =========================================
+   BLACKMOTH — CONTACT FORM AUTOFILL
+   ========================================= */
+
+.blackmoth-input {
+  color-scheme: dark;
+}
+
+.blackmoth-input:-webkit-autofill,
+.blackmoth-input:-webkit-autofill:hover,
+.blackmoth-input:-webkit-autofill:focus,
+.blackmoth-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #191A17 inset !important;
+  box-shadow: 0 0 0 1000px #191A17 inset !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  caret-color: #FFFFFF !important;
+}
+
+.blackmoth-input:autofill {
+  box-shadow: 0 0 0 1000px #191A17 inset !important;
+  color: #FFFFFF !important;
+  caret-color: #FFFFFF !important;
+}
+
+
+/* =========================================
+   BLACKMOTH — COMPACT DESKTOP
+   ========================================= */
+
+@media (min-width: 1024px) and (max-height: 900px) {
+
+  .blackmoth-contact-heading {
+    font-size: clamp(3.25rem, 6vw, 6rem);
+  }
+
+  .blackmoth-contact-card {
+    padding: 1.75rem;
+  }
+
+  .blackmoth-contact-form {
+    gap: 1rem;
+  }
+
+  .blackmoth-contact-page > header {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .blackmoth-contact-page > section {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .blackmoth-contact-page > footer {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+
+}
+
+
+/* =========================================
+   BLACKMOTH — SMALL LAPTOPS
+   ========================================= */
+
+@media (min-width: 1024px) and (max-height: 780px) {
+
+  .blackmoth-contact-heading {
+    font-size: clamp(3.25rem, 5.5vw, 5.5rem);
+  }
+
+  .blackmoth-contact-card {
+    padding: 1.5rem;
+  }
+
+  .blackmoth-contact-form {
+    gap: 0.875rem;
+  }
+
+  .blackmoth-contact-label {
+    font-size: 1.0625rem;
+  }
+
+  .blackmoth-contact-form .blackmoth-input {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    font-size: 1.0625rem;
+  }
+
+  .blackmoth-project-input {
+    min-height: 65px;
+    max-height: 160px;
+  }
+
+  .blackmoth-submit {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+
+  .blackmoth-contact-page > section {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+}
+
+
+/* =========================================
+   BLACKMOTH — MOBILE
+   ========================================= */
+
+@media (max-width: 767px) {
+
+  .blackmoth-contact-heading {
+    font-size: clamp(3rem, 11vw, 4.75rem);
+  }
+
+  .blackmoth-contact-card {
+    padding: 1.25rem;
+    border-radius: 1rem;
+  }
+
+  .blackmoth-contact-form {
+    gap: 1.25rem;
+  }
+
+  .blackmoth-contact-label {
+    font-size: 1.0625rem;
+  }
+
+  .blackmoth-contact-form .blackmoth-input {
+    font-size: 1rem;
+  }
+
+  .blackmoth-project-input {
+    min-height: 100px;
+  }
+
+}
+
+
+/* =========================================
+   BLACKMOTH — CONTACT NAVBAR OFFSET
+   ========================================= */
+
+.blackmoth-contact-page > section {
+  padding-top: 7rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+
+  .blackmoth-contact-page > section {
+    padding-top: 6rem;
+    padding-bottom: 2rem;
+  }
+
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+
+  .blackmoth-contact-page > section {
+    padding-top: 5rem;
+    padding-bottom: 1rem;
+  }
+
 }

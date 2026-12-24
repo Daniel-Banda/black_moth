@@ -1,10 +1,11 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MothLogo } from "./MothLogo";
 
-export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
+export function Footer() {
   const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
@@ -14,12 +15,14 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
   return (
     <footer className="border-t border-[#10110F]/10 bg-[#DDD8CA] text-[#10110F] pt-24 pb-12">
       <div className="max-w-7xl mx-auto px-6 md:px-10">
+
         {/* Parte superior: CTA grande */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-16 border-b border-[#10110F]/15">
           <div>
             <p className="font-mono text-xs tracking-widest uppercase text-[#10110F]/60 mb-4">
               03 / Contact
             </p>
+
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#10110F] leading-tight">
               Different by{" "}
               <span className="font-script font-normal text-5xl md:text-7xl text-[#10110F]">
@@ -28,27 +31,33 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             </h2>
           </div>
 
-          <button
-            onClick={onOpenContact}
-            className="w-fit px-8 py-4 rounded-full bg-[#873C22] text-[#DDD8CA] font-mono text-xs uppercase tracking-widest hover:bg-[#10110F] transition-colors cursor-pointer"
+          <Link
+            href="/contact"
+            className="inline-block w-fit px-8 py-4 rounded-full bg-[#873C22] text-[#DDD8CA] font-mono text-xs uppercase tracking-widest hover:bg-[#10110F] transition-colors cursor-pointer"
           >
             Let&apos;s create
-          </button>
+          </Link>
         </div>
 
         {/* Parte media: Enlaces organizados por columnas */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 py-14 border-b border-[#10110F]/15">
+
           {/* Columna 1: Navegación */}
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
               Sitemap
             </p>
+
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
-                <Link href="/" className="hover:text-[#873C22] transition-colors">
+                <Link
+                  href="/"
+                  className="hover:text-[#873C22] transition-colors"
+                >
                   Inicio
                 </Link>
               </li>
+
               <li>
                 <Link
                   href="/work"
@@ -57,6 +66,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                   Videos
                 </Link>
               </li>
+
               <li>
                 <Link
                   href="/work?tab=photos"
@@ -65,13 +75,14 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                   Fotografía
                 </Link>
               </li>
+
               <li>
-                <button
-                  onClick={onOpenContact}
+                <Link
+                  href="/contact"
                   className="hover:text-[#873C22] transition-colors cursor-pointer"
                 >
                   Contacto
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -81,65 +92,72 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
               Redes
             </p>
+
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <a
                   href="https://instagram.com/blackmoth.mx"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="hover:text-[#873C22] transition-colors"
                 >
                   Instagram
                 </a>
               </li>
+
               <li>
                 <a
-                  href="https://vimeo.com"
+                  href="https://vimeo.com/blackmothmx"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="hover:text-[#873C22] transition-colors"
                 >
                   Vimeo
                 </a>
-              {/* </li>
+              </li>
+
+              {/*
               <li>
                 <a
                   href="https://youtube.com"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="hover:text-[#873C22] transition-colors"
                 >
-                 
-                YouTube
+                  YouTube
                 </a>
               </li>
+
               <li>
                 <a
                   href="https://linkedin.com"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="hover:text-[#873C22] transition-colors"
                 >
                   LinkedIn
-                </a>*/}
+                </a>
               </li>
+              */}
             </ul>
           </div>
-            
+
           {/* Columna 3: Contacto */}
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
               Contacto
             </p>
+
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <a
-                  href="mailto:hola@blackmoth.studio"
+                  href="mailto:blackmoth.inbox@gmail.com"
                   className="hover:text-[#873C22] transition-colors"
                 >
                   blackmoth.inbox@gmail.com
                 </a>
               </li>
+
               <li className="text-[#10110F]/70 font-normal">
                 Colima, México
               </li>
@@ -151,6 +169,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
               Legales
             </p>
+
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <Link
@@ -160,6 +179,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                   Aviso de Privacidad
                 </Link>
               </li>
+
               <li>
                 <Link
                   href="/terminos"
@@ -176,6 +196,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-[#10110F]/65">
           <div className="flex items-center gap-3 text-[#10110F]">
             <MothLogo size={24} className="text-[#10110F]" />
+
             <span className="font-sans font-bold tracking-tight text-sm">
               black moth<span className="text-[#873C22]">.</span>
             </span>
@@ -183,7 +204,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
 
           <p>
             © {year ?? 2026} black moth. — A VISUAL LANGUAGE
-              FOR SPACES & BRANDS
+            FOR SPACES & BRANDS
           </p>
         </div>
       </div>

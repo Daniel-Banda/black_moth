@@ -5,11 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MothLogo } from "./MothLogo";
 
-export function Navbar({
-  onOpenContact,
-}: {
-  onOpenContact: () => void;
-}) {
+export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -82,10 +78,9 @@ export function Navbar({
 
         </div>
 
-        {/* BOTÓN CONTACTO */}
-        <button
-          type="button"
-          onClick={onOpenContact}
+        {/* BOTÓN CONTACTO — ENLACE A CONTACT */}
+        <Link
+          href="/contact"
           className={`px-5 md:px-6 py-2.5 rounded-full
             font-inter font-bold
             text-[11px] md:text-[12px] lg:text-[13px]
@@ -99,7 +94,7 @@ export function Navbar({
             }`}
         >
           Contact
-        </button>
+        </Link>
 
       </nav>
     </header>

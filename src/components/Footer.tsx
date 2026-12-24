@@ -84,7 +84,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <a
-                  href="https://instagram.com"
+                  href="https://instagram.com/blackmoth.mx"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-[#873C22] transition-colors"
@@ -101,7 +101,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                 >
                   Vimeo
                 </a>
-              </li>
+              {/* </li>
               <li>
                 <a
                   href="https://youtube.com"
@@ -109,7 +109,8 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                   rel="noreferrer"
                   className="hover:text-[#873C22] transition-colors"
                 >
-                  YouTube
+                 
+                YouTube
                 </a>
               </li>
               <li>
@@ -120,11 +121,11 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                   className="hover:text-[#873C22] transition-colors"
                 >
                   LinkedIn
-                </a>
+                </a>*/}
               </li>
             </ul>
           </div>
-
+            
           {/* Columna 3: Contacto */}
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
@@ -136,7 +137,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                   href="mailto:hola@blackmoth.studio"
                   className="hover:text-[#873C22] transition-colors"
                 >
-                  hola@blackmoth.studio
+                  blackmoth.inbox@gmail.com
                 </a>
               </li>
               <li className="text-[#10110F]/70 font-normal">

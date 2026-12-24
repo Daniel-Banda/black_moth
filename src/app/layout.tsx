@@ -1,3 +1,5 @@
+import '../components/black-moth/black-moth-preloader.css';
+import BlackMothPreloader from '../components/black-moth/BlackMothPreloader';
 import type { Metadata } from "next";
 import {
   Space_Grotesk,
@@ -38,6 +40,7 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${pinyonScript.variable} ${ibmPlexMono.variable} bg-[#10110F] text-[#DDD8CA] font-sans antialiased selection:bg-[#873C22] selection:text-[#DDD8CA]`}
       >
+        <BlackMothPreloader oncePerSession />
         {children}
       </body>
     </html>

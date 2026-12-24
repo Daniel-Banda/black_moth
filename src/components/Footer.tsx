@@ -12,11 +12,18 @@ export function Footer() {
     setYear(new Date().getFullYear());
   }, []);
 
+  function openCookiePreferences() {
+    window.dispatchEvent(
+      new Event("blackmoth:cookie-preferences")
+    );
+  }
+
   return (
     <footer className="border-t border-[#10110F]/10 bg-[#DDD8CA] text-[#10110F] pt-24 pb-12">
       <div className="max-w-7xl mx-auto px-6 md:px-10">
 
         {/* Parte superior: CTA grande */}
+
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-16 border-b border-[#10110F]/15">
           <div>
             <p className="font-mono text-xs tracking-widest uppercase text-[#10110F]/60 mb-4">
@@ -40,9 +47,11 @@ export function Footer() {
         </div>
 
         {/* Parte media: Enlaces organizados por columnas */}
+
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 py-14 border-b border-[#10110F]/15">
 
           {/* Columna 1: Navegación */}
+
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
               Sitemap
@@ -88,6 +97,7 @@ export function Footer() {
           </div>
 
           {/* Columna 2: Redes */}
+
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
               Redes
@@ -143,6 +153,7 @@ export function Footer() {
           </div>
 
           {/* Columna 3: Contacto */}
+
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
               Contacto
@@ -165,6 +176,7 @@ export function Footer() {
           </div>
 
           {/* Columna 4: Legales */}
+
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#10110F]/50 mb-4">
               Legales
@@ -188,17 +200,32 @@ export function Footer() {
                   Términos y Condiciones
                 </Link>
               </li>
+
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="cursor-pointer text-left hover:text-[#873C22] transition-colors focus-visible:outline focus-visible:outline-offset-4"
+                >
+                  Preferencias de cookies
+                </button>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Parte inferior: Marca y copyright */}
+
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-[#10110F]/65">
           <div className="flex items-center gap-3 text-[#10110F]">
-            <MothLogo size={24} className="text-[#10110F]" />
+            <MothLogo
+              size={24}
+              className="text-[#10110F]"
+            />
 
             <span className="font-sans font-bold tracking-tight text-sm">
-              black moth<span className="text-[#873C22]">.</span>
+              black moth
+              <span className="text-[#873C22]">.</span>
             </span>
           </div>
 

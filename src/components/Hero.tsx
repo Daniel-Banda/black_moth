@@ -1,6 +1,9 @@
+
 "use client";
 
 import { useRef } from "react";
+import { useTranslations } from "next-intl";
+
 import {
   motion,
   useScroll,
@@ -8,6 +11,8 @@ import {
 } from "framer-motion";
 
 export function Hero() {
+  const t = useTranslations("Hero");
+
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -44,7 +49,7 @@ export function Hero() {
       ref={containerRef}
       className="relative w-full bg-[#10110F]"
     >
-      <section className="relative h-[100svh] w-full flex flex-col justify-between p-8 md:p-14 overflow-hidden bg-[#10110F]">
+      <section className="relative h-[100svh] w-full flex flex-col justify-between p-5 sm:p-8 md:p-14 overflow-hidden bg-[#10110F]">
 
         {/* Background video */}
         <motion.div
@@ -87,7 +92,7 @@ export function Hero() {
             opacity: opacityText,
             y: yText,
           }}
-          className="relative z-20 text-center mx-auto px-2 max-w-5xl flex flex-col items-center"
+          className="relative z-20 text-center mx-auto px-1 sm:px-2 max-w-5xl w-full flex flex-col items-center"
         >
           <motion.div
             initial={{ opacity: 0, y: 35 }}
@@ -98,12 +103,12 @@ export function Hero() {
             }}
           >
             <h1 className="uppercase drop-shadow-2xl">
-              <span className="font-metropolis text-3xl md:text-7xl font-bold tracking-tighter text-[#E6E1D7] block">
-                A VISUAL LANGUAGE
+              <span className="font-metropolis text-[clamp(1.25rem,6.5vw,1.875rem)] md:text-7xl font-bold tracking-tighter text-[#E6E1D7] block">
+                {t("headline")}
               </span>
 
-              <span className="font-kiona text-2xl md:text-5xl font-normal tracking-tighter text-[#E1DACB]/80 block -mt-2 md:-mt-3">
-                FOR SPACES &amp; BRANDS
+              <span className="font-kiona text-[clamp(1rem,5vw,1.5rem)] md:text-5xl font-normal tracking-tighter text-[#E1DACB]/80 block -mt-1 sm:-mt-2 md:-mt-3">
+                {t("headlineSecondary")}
               </span>
             </h1>
           </motion.div>
@@ -112,7 +117,7 @@ export function Hero() {
         {/* Bottom information */}
         <motion.div
           style={{ opacity: opacityText }}
-          className="relative z-20 flex justify-between items-end w-full"
+          className="relative z-20 flex justify-between items-end w-full gap-3"
         >
           {/* Bottom left */}
           <motion.div
@@ -122,13 +127,13 @@ export function Hero() {
               duration: 1,
               delay: 0.8,
             }}
-            className="flex items-center gap-2 text-[#E6E1D7]/60 font-mono text-[10px] md:text-xs tracking-tight uppercase"
+            className="flex items-center gap-1.5 sm:gap-2 text-[#E6E1D7]/60 font-mono text-[9px] sm:text-[10px] md:text-xs tracking-tight uppercase"
           >
-            <span>FROM MEXICO</span>
+            <span>{t("origin")}</span>
 
-            <span className="w-6 md:w-10 h-px bg-[#E6E1D7]/40 inline-block" />
+            <span className="w-3 sm:w-6 md:w-10 h-px bg-[#E6E1D7]/40 inline-block shrink-0" />
 
-            <span>ANYWHERE</span>
+            <span>{t("reach")}</span>
           </motion.div>
 
           {/* Bottom right */}
@@ -140,13 +145,13 @@ export function Hero() {
               delay: 0.8,
             }}
             href="#work"
-            className="group flex items-center gap-3 font-mono text-[10px] md:text-xs tracking-tight text-[#E6E1D7]/70 hover:text-[#E6E1D7] uppercase transition-colors duration-300"
+            className="group flex items-center gap-1.5 sm:gap-3 font-mono text-[9px] sm:text-[10px] md:text-xs tracking-tight text-[#E6E1D7]/70 hover:text-[#E6E1D7] uppercase transition-colors duration-300"
           >
             <span className="border-b border-[#E6E1D7]/30 group-hover:border-[#E6E1D7] pb-1 transition-colors duration-300">
-              SELECTED WORK
+              {t("selectedWork")}
             </span>
 
-            <span className="text-base group-hover:translate-y-1 transition-transform duration-300">
+            <span className="text-base shrink-0 group-hover:translate-y-1 transition-transform duration-300">
               ↓
             </span>
           </motion.a>

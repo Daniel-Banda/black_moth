@@ -48,7 +48,15 @@
   "label": "Select language",
   "english": "English",
   "spanish": "Spanish"
- }
+ },
+"Hero": {
+  "headline": "A VISUAL LANGUAGE",
+  "headlineSecondary": "FOR SPACES & BRANDS",
+  "origin": "FROM MEXICO",
+  "reach": "ANYWHERE",
+  "selectedWork": "SELECTED WORK"
+}
+
 }
 
 

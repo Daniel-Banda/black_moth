@@ -9,7 +9,7 @@
     "title": "black moth. | Casa Creativa Independiente",
     "description": "Diferentes por instinto. Producción audiovisual, dirección creativa y cine FPV."
   },
-  "Navbar": {
+ "Navbar": {
   "home": "Inicio",
   "work": "Portafolio",
   "videos": "Videos",
@@ -48,5 +48,12 @@
     "label": "Seleccionar idioma",
     "english": "Inglés",
     "spanish": "Español"
-  }
+  },
+  "Hero": {
+  "headline": "UN LENGUAJE VISUAL",
+  "headlineSecondary": "PARA ESPACIOS Y MARCAS",
+  "origin": "DESDE MÉXICO",
+  "reach": "SIN FRONTERAS",
+  "selectedWork": "PROYECTOS SELECTOS"
+}
 }

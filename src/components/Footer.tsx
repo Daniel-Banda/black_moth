@@ -18,7 +18,7 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-16 border-b border-[#10110F]/15">
           <div>
             <p className="font-mono text-xs tracking-widest uppercase text-[#10110F]/60 mb-4">
-              02 / Contact
+              03 / Contact
             </p>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#10110F] leading-tight">
               Different by{" "}
@@ -50,9 +50,20 @@ export function Footer({ onOpenContact }: { onOpenContact: () => void }) {
                 </Link>
               </li>
               <li>
-                <a href="#work" className="hover:text-[#873C22] transition-colors">
-                  Selected Work
-                </a>
+                <Link
+                  href="/work"
+                  className="hover:text-[#873C22] transition-colors"
+                >
+                  Videos
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/work?tab=photos"
+                  className="hover:text-[#873C22] transition-colors"
+                >
+                  Fotografía
+                </Link>
               </li>
               <li>
                 <button

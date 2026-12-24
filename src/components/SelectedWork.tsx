@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowUpRight, Play } from "lucide-react";
 
@@ -131,9 +132,9 @@ export function SelectedWork() {
         ))}
       </div>
 
-        {/* Botón Ver más */}
+      {/* Botón Ver más -> /work */}
       <div className="mt-12 flex justify-center">
-        <a
+        <Link
           href="/work"
           className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-[#DDD8CA]/20 font-mono text-xs uppercase tracking-widest text-[#DDD8CA] hover:border-[#873C22] hover:bg-[#873C22] transition-all duration-300"
         >
@@ -142,9 +143,8 @@ export function SelectedWork() {
             size={15}
             className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
           />
-        </a>
+        </Link>
       </div>
-
 
       {/* Modal cinematográfico */}
       <AnimatePresence>

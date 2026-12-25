@@ -3,7 +3,8 @@
 
 import { useEffect, useState } from "react";
 import { GoogleTagManager } from "@next/third-parties/google";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 type Consent = "accepted" | "rejected";
 
@@ -11,6 +12,8 @@ const STORAGE_KEY = "blackmoth_cookie_consent";
 const CONSENT_DURATION = 180 * 24 * 60 * 60 * 1000;
 
 export default function CookieConsent() {
+  const t = useTranslations("Cookies");
+
   const [consent, setConsent] = useState<Consent | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -109,7 +112,7 @@ export default function CookieConsent() {
 
       {visible && (
         <section
-          aria-label="Cookie preferences"
+          aria-label={t("label")}
           className="
             fixed inset-x-0 bottom-0 z-[100]
             border-t border-[#DDD8CA]/15
@@ -131,11 +134,10 @@ export default function CookieConsent() {
             "
           >
             <p className="text-xs leading-relaxed text-[#DDD8CA]/75">
-              We use optional analytics cookies to understand
-              how our website is used.{" "}
+              {t("description")}{" "}
 
               <Link
-                href="/privacidad#en"
+                href="/privacidad"
                 className="
                   whitespace-nowrap
                   text-[#DDD8CA]
@@ -143,7 +145,7 @@ export default function CookieConsent() {
                   transition-opacity hover:opacity-60
                 "
               >
-                Privacy policy
+                {t("privacy")}
               </Link>
             </p>
 
@@ -163,7 +165,7 @@ export default function CookieConsent() {
                   md:flex-none
                 "
               >
-                Reject
+                {t("reject")}
               </button>
 
               <button
@@ -181,7 +183,7 @@ export default function CookieConsent() {
                   md:flex-none
                 "
               >
-                Accept
+                {t("accept")}
               </button>
             </div>
           </div>

@@ -1,20 +1,33 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | BLACKMOTH",
-  description:
-    "Terms and conditions governing the use of the BLACKMOTH website.",
-  alternates: {
-    canonical: "https://blackmoth.com.mx/terminos",
-  },
-  robots: {
-    index: false,
-    follow: true,
-  },
-};
+type Props = { params: Promise<{ locale: string }> };
+
+function getLanguage(locale: string): "en" | "es" {
+  if (locale !== "en" && locale !== "es") notFound();
+  return locale;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const language = getLanguage((await params).locale);
+  const es = language === "es";
+  return {
+    title: es ? "Términos y Condiciones | BLACKMOTH" : "Terms & Conditions | BLACKMOTH",
+    description: es ? "Términos y condiciones que regulan el uso del sitio web de BLACKMOTH." : "Terms and conditions governing the use of the BLACKMOTH website.",
+    alternates: {
+      canonical: `https://blackmoth.com.mx/${language}/terminos`,
+      languages: {
+        en: "https://blackmoth.com.mx/en/terminos",
+        es: "https://blackmoth.com.mx/es/terminos",
+      },
+    },
+    robots: { index: false, follow: true },
+  };
+}
 
 const email = "blackmoth.inbox@gmail.com";
 
@@ -162,7 +175,10 @@ const sections = [
   },
 ];
 
-export default function TermsPage() {
+export default async function TermsPage({ params }: Props) {
+  const language = getLanguage((await params).locale);
+  setRequestLocale(language);
+  const es = language === "es";
   return (
     <main className="min-h-dvh bg-[#10110F] font-inter text-[#DDD8CA] selection:bg-[#DDD8CA] selection:text-[#10110F]">
       <Navbar />
@@ -174,18 +190,18 @@ export default function TermsPage() {
           </p>
 
           <h1 className="text-[clamp(3rem,7.5vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.075em]">
-            Terms &amp;
+            {es ? "Términos y" : "Terms &"}
             <br />
-            Conditions.
+            {es ? "condiciones." : "Conditions."}
           </h1>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <span className="text-sm text-[#DDD8CA]/50">
-              Términos y condiciones
+              {es ? "Condiciones de uso del sitio web" : "Website terms of use"}
             </span>
 
             <span className="text-xs text-[#DDD8CA]/35">
-              Last updated — December 24, 2026
+              {es ? "Última actualización — 24 de diciembre de 2026" : "Last updated — December 24, 2026"}
             </span>
           </div>
         </div>
@@ -194,31 +210,19 @@ export default function TermsPage() {
           <aside>
             <div className="lg:sticky lg:top-28">
               <p className="mb-5 text-xs uppercase tracking-[0.2em] text-[#DDD8CA]/35">
-                Language
+                {es ? "Contenido" : "Contents"}
               </p>
-
-              <nav
-                aria-label="Document language"
-                className="flex flex-col items-start gap-4"
-              >
-                <a
-                  href="#es"
-                  className="border-b border-[#DDD8CA]/30 pb-1 text-sm transition-colors hover:border-[#DDD8CA]"
-                >
-                  Español — ES
-                </a>
-
-                <a
-                  href="#en"
-                  className="border-b border-[#DDD8CA]/30 pb-1 text-sm transition-colors hover:border-[#DDD8CA]"
-                >
-                  English — EN
-                </a>
+              <nav aria-label={es ? "Índice del documento" : "Document contents"} className="flex flex-col items-start gap-4">
+                {sections.map((section, index) => (
+                  <a key={section.title} href={`#section-${index + 1}`} className="border-b border-[#DDD8CA]/30 pb-1 text-sm transition-colors hover:border-[#DDD8CA]">
+                    {es ? section.title : section.enTitle}
+                  </a>
+                ))}
               </nav>
 
               <div className="mt-12 hidden border-t border-[#DDD8CA]/10 pt-6 lg:block">
                 <p className="mb-3 text-xs text-[#DDD8CA]/35">
-                  Legal inquiries
+                  {es ? "Consultas legales" : "Legal inquiries"}
                 </p>
 
                 <a
@@ -232,26 +236,13 @@ export default function TermsPage() {
           </aside>
 
           <div className="min-w-0 max-w-3xl">
-            {(["es", "en"] as const).map((language) => (
-              <article
-                key={language}
-                id={language}
-                lang={language}
-                className={`scroll-mt-28 ${
-                  language === "en"
-                    ? "mt-24 border-t border-[#DDD8CA]/20 pt-16"
-                    : ""
-                }`}
-              >
+            <article id={language} lang={language} className="scroll-mt-28">
                 <p className="mb-12 text-xs uppercase tracking-[0.2em] text-[#DDD8CA]/40">
-                  {language === "es"
-                    ? "Versión en español"
-                    : "English version"}
+                  {es ? "Versión en español" : "English version"}
                 </p>
-
                 <div className="space-y-12">
                   {sections.map((section, index) => (
-                    <section key={section.title}>
+                    <section key={section.title} id={`section-${index + 1}`} className="scroll-mt-28">
                       <h2 className="mb-5 flex items-baseline gap-4 text-xl font-medium tracking-[-0.03em] md:text-2xl">
                         <span className="text-xs tabular-nums text-[#DDD8CA]/35">
                           {String(index + 1).padStart(2, "0")}
@@ -266,16 +257,9 @@ export default function TermsPage() {
                         {section[language].map((paragraph, i) => (
                           <p key={i}>{paragraph}</p>
                         ))}
-
                         {section.privacyLink && (
-                          <Link
-                            href={`/privacidad#${language}`}
-                            className="inline-flex items-center gap-2 border-b border-[#DDD8CA]/30 pb-1 text-[#DDD8CA]"
-                          >
-                            {language === "es"
-                              ? "Consultar aviso de privacidad"
-                              : "Read our Privacy Policy"}
-
+                          <Link href="/privacidad" className="inline-flex items-center gap-2 border-b border-[#DDD8CA]/30 pb-1 text-[#DDD8CA]">
+                            {es ? "Consultar aviso de privacidad" : "Read our Privacy Policy"}
                             <ArrowUpRight size={14} />
                           </Link>
                         )}
@@ -284,11 +268,10 @@ export default function TermsPage() {
                   ))}
                 </div>
               </article>
-            ))}
 
             <div className="mt-20 border-t border-[#DDD8CA]/15 pt-10">
               <p className="mb-4 text-xs uppercase tracking-[0.2em] text-[#DDD8CA]/40">
-                Questions?
+                {es ? "¿Preguntas?" : "Questions?"}
               </p>
 
               <a
@@ -310,28 +293,28 @@ export default function TermsPage() {
 
       <footer className="border-t border-[#DDD8CA]/10">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-6 py-8 text-xs text-[#DDD8CA]/40 md:flex-row md:items-center md:justify-between md:px-16">
-          <span>© BLACKMOTH. All rights reserved.</span>
+          <span>© BLACKMOTH. {es ? "Todos los derechos reservados." : "All rights reserved."}</span>
 
           <div className="flex flex-wrap gap-6">
             <Link
               href="/"
               className="transition-colors hover:text-[#DDD8CA]"
             >
-              Home
+              {es ? "Inicio" : "Home"}
             </Link>
 
             <Link
               href="/privacidad"
               className="transition-colors hover:text-[#DDD8CA]"
             >
-              Privacy Policy
+              {es ? "Aviso de Privacidad" : "Privacy Policy"}
             </Link>
 
             <Link
               href="/contact"
               className="transition-colors hover:text-[#DDD8CA]"
             >
-              Contact
+              {es ? "Contacto" : "Contact"}
             </Link>
           </div>
         </div>

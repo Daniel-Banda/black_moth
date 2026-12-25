@@ -125,7 +125,11 @@ export function ContactForm() {
 
       if (!response.ok || result?.success !== true) {
         throw new Error(
-          typeof result?.code === "string" ? result.code : "submission"
+          typeof result?.errorCode === "string"
+            ? result.errorCode
+            : typeof result?.code === "string"
+              ? result.code
+              : "submission"
         );
       }
 
@@ -398,7 +402,7 @@ export function ContactForm() {
               {t("privacy.more")}{" "}
 
               <Link
-                href={`/privacidad#${locale}`}
+                href="/privacidad"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#DDD8CA]/80 underline underline-offset-4 transition-colors hover:text-[#DDD8CA]"

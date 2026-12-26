@@ -459,7 +459,7 @@ export async function POST(request: Request) {
       await sheets.spreadsheets.values.append({
         spreadsheetId,
 
-        range: "Inquiries!A:I",
+        range: "Inquiries!A:J",
 
         valueInputOption: "RAW",
 
@@ -477,6 +477,7 @@ export async function POST(request: Request) {
               "New",
               "Website",
               "Pending",
+              "BLACK MOTH",
             ],
           ],
         },
@@ -508,7 +509,7 @@ export async function POST(request: Request) {
         replyTo: email,
 
         subject:
-          "BLACKMOTH — New project inquiry",
+          "[BLACK MOTH] Nueva solicitud",
 
         text: `
 NEW PROJECT INQUIRY
